@@ -1,0 +1,956 @@
+{
+ "site": {
+  "name": "Work2Gather",
+  "email": "contact@work2gather.in",
+  "phone": "+91 95382 30496",
+  "rating": "4.9",
+  "tagline": "Coworking & managed offices in Bengaluru",
+  "youtube": "",
+  "facebook": "",
+  "linkedin": "",
+  "logo_url": "",
+  "whatsapp": "919538230496",
+  "instagram": "https://www.instagram.com/work2gather_official/",
+  "phone_alt": "+91 96119 65087",
+  "seo_title": "Coworking Space in Kasturi Nagar, Bangalore | Work2Gather",
+  "about_body": "Work2Gather is a coworking and managed office space in Bengaluru for freelancers, remote professionals, startups and growing teams.\n\nWe look after the internet, power backup, housekeeping, security and the coffee, so you can look after your work. Take a single day pass or a whole floor, and change plans as your team changes.",
+  "hero_title": "A better place to do your best work.",
+  "short_name": "W2G",
+  "about_title": "Built for people who build things",
+  "footer_note": "Applicable taxes extra. Plans and availability may vary by centre.",
+  "hours_label": "Open till 9 PM",
+  "reviews_url": "https://share.google/0F8piBC3NyKagzAmx",
+  "hero_eyebrow": "Kasturi Nagar · Rajaji Nagar, Bengaluru",
+  "review_count": "146",
+  "seo_keywords": "coworking space Kasturi Nagar, coworking Bangalore, day pass coworking, shared office space, virtual office Bangalore, managed office, Work2Gather",
+  "hero_subtitle": "Day passes, dedicated desks, private cabins and fully managed offices. Walk in, plug in and get going.",
+  "hero_image_url": "https://work2gather.in/wp-content/uploads/2024/10/IMG-20241021-WA0010-scaled.jpg",
+  "about_image_url": "https://work2gather.in/wp-content/uploads/2024/10/IMG-20241021-WA0014-scaled.jpg",
+  "seo_description": "Coworking space in Bengaluru with day passes from ₹99, dedicated desks, private cabins, meeting rooms, virtual and managed offices. Book online with Work2Gather."
+ },
+ "booking": {
+  "open_time": "09:00",
+  "close_time": "21:00",
+  "tax_percent": 0,
+  "auto_confirm": false,
+  "max_days_ahead": 120,
+  "closed_weekdays": "",
+  "success_message": "We have received your booking. Our team will confirm it shortly. Payment is made at the centre."
+ },
+ "brands": [
+  {
+   "id": 1,
+   "slug": "w2g-gold",
+   "name": "W2G Gold",
+   "tagline": "Smart, lively and great value",
+   "description": "Bright, energetic coworking floors with everything you need for a productive day, priced for freelancers, students and early-stage teams.",
+   "accent": "gold",
+   "image_url": "https://work2gather.in/wp-content/uploads/2024/01/Branch2-7.jpg",
+   "features": [
+    "Open coworking floors",
+    "High-speed internet and power backup",
+    "Tea, coffee and beverages",
+    "Meeting room access by the hour"
+   ],
+   "sort": 1,
+   "active": true
+  },
+  {
+   "id": 2,
+   "slug": "w2g-platinum",
+   "name": "W2G Platinum",
+   "tagline": "Our newest, most refined spaces",
+   "description": "Glass cabins, calm interiors and a polished reception experience for teams that host clients and want their office to say something.",
+   "accent": "platinum",
+   "image_url": "https://work2gather.in/wp-content/uploads/2024/10/IMG-20241021-WA0046-scaled.jpg",
+   "features": [
+    "Newly fitted interiors",
+    "Glass private cabins",
+    "Boardroom-style conference room",
+    "Everything in Gold"
+   ],
+   "sort": 2,
+   "active": true
+  }
+ ],
+ "locations": [
+  {
+   "id": 1,
+   "slug": "kasturi-nagar-ms-plaza",
+   "name": "MS Plaza, OMBR Layout",
+   "brand_id": 2,
+   "area": "Kasturi Nagar",
+   "city": "Bengaluru",
+   "address": "3rd Floor, MS Plaza, 627, 5th Main Rd, OMBR Layout, Kasturi Nagar, Bengaluru",
+   "pincode": "560043",
+   "phone": "",
+   "map_query": "Work2Gather MS Plaza 627 5th Main Rd OMBR Layout Kasturi Nagar Bengaluru 560043",
+   "description": "Our newest centre, close to banks, restaurants and major IT hubs, with fresh interiors, glass cabins and a conference room.",
+   "image_url": "https://work2gather.in/wp-content/uploads/2024/10/IMG-20241021-WA0010-scaled.jpg",
+   "seo_title": "Coworking Space in Kasturi Nagar, Bangalore | Work2Gather MS Plaza, OMBR Layout",
+   "seo_description": "Our newest centre, close to banks, restaurants and major IT hubs, with fresh interiors, glass cabins and a conference room. Day passes, desks, cabins and meeting rooms at 3rd Floor, MS Plaza, 627, 5th Main Rd, OMBR Layout, Kasturi Nagar, Bengaluru.",
+   "sort": 1,
+   "active": true
+  },
+  {
+   "id": 2,
+   "slug": "kasturi-nagar-ambika-corner",
+   "name": "Ambika Corner, NGEF Layout",
+   "brand_id": 1,
+   "area": "Kasturi Nagar",
+   "city": "Bengaluru",
+   "address": "No. 219, 3rd Cross, Ambika Corner Complex, East of NGEF Layout, Kasturi Nagar, Bengaluru",
+   "pincode": "560043",
+   "phone": "",
+   "map_query": "Work2Gather Ambika Corner 3rd Cross Rd Kasturi Nagar Bengaluru 560043",
+   "description": "Our first home in Kasturi Nagar, with lifts and parking, minutes from Krishnarajapuram junction and Gopalan Signature Mall.",
+   "image_url": "https://work2gather.in/wp-content/uploads/2024/01/Branch1-1.jpg",
+   "seo_title": "Coworking Space in Kasturi Nagar, Bangalore | Work2Gather Ambika Corner, NGEF Layout",
+   "seo_description": "Our first home in Kasturi Nagar, with lifts and parking, minutes from Krishnarajapuram junction and Gopalan Signature Mall. Day passes, desks, cabins and meeting rooms at No. 219, 3rd Cross, Ambika Corner Complex, East of NGEF Layout, Kasturi Nagar, Bengaluru.",
+   "sort": 2,
+   "active": true
+  },
+  {
+   "id": 3,
+   "slug": "kasturi-nagar-rs-complex",
+   "name": "RS Complex, NGEF Layout",
+   "brand_id": 1,
+   "area": "Kasturi Nagar",
+   "city": "Bengaluru",
+   "address": "No. 2M-419, 3rd Floor, RS Complex, East of NGEF Layout, Kasturi Nagar, Bengaluru",
+   "pincode": "560043",
+   "phone": "",
+   "map_query": "2M-419 3rd Floor ICICI Bank Building East of NGEF Layout Kasturi Nagar Bengaluru 560043",
+   "description": "A large open coworking floor in the ICICI Bank building, ideal for teams that like energy around them.",
+   "image_url": "https://work2gather.in/wp-content/uploads/2024/01/Branch2-9.jpg",
+   "seo_title": "Coworking Space in Kasturi Nagar, Bangalore | Work2Gather RS Complex, NGEF Layout",
+   "seo_description": "A large open coworking floor in the ICICI Bank building, ideal for teams that like energy around them. Day passes, desks, cabins and meeting rooms at No. 2M-419, 3rd Floor, RS Complex, East of NGEF Layout, Kasturi Nagar, Bengaluru.",
+   "sort": 3,
+   "active": true
+  },
+  {
+   "id": 4,
+   "slug": "rajaji-nagar",
+   "name": "Saptagiri Complex",
+   "brand_id": 1,
+   "area": "Rajaji Nagar",
+   "city": "Bengaluru",
+   "address": "154, 1st Floor, Saptagiri Complex, 19th Main, 2nd Block, Rajaji Nagar, Bengaluru",
+   "pincode": "560010",
+   "phone": "",
+   "map_query": "Saptagiri Complex 19th Main 2nd Block Rajaji Nagar Bengaluru 560010",
+   "description": "Our west Bengaluru centre in Rajaji Nagar, well connected and easy to reach.",
+   "image_url": "https://work2gather.in/wp-content/uploads/2024/01/Branch3-7.jpg",
+   "seo_title": "Coworking Space in Rajaji Nagar, Bangalore | Work2Gather Saptagiri Complex",
+   "seo_description": "Our west Bengaluru centre in Rajaji Nagar, well connected and easy to reach. Day passes, desks, cabins and meeting rooms at 154, 1st Floor, Saptagiri Complex, 19th Main, 2nd Block, Rajaji Nagar, Bengaluru.",
+   "sort": 4,
+   "active": true
+  }
+ ],
+ "plans": [
+  {
+   "id": 1,
+   "slug": "day-pass",
+   "name": "Day Pass",
+   "brand_id": null,
+   "kind": "day_pass",
+   "billing_unit": "day",
+   "price": 99,
+   "original_price": 499,
+   "description": "A full working day at any Work2Gather centre.",
+   "features": [
+    "Any open desk",
+    "High-speed Wi-Fi",
+    "Tea and coffee",
+    "Power backup"
+   ],
+   "featured": true,
+   "sort": 1,
+   "active": true
+  },
+  {
+   "id": 2,
+   "slug": "gold-hot-desk",
+   "name": "Hot Desk",
+   "brand_id": 1,
+   "kind": "hot_desk",
+   "billing_unit": "month",
+   "price": 4500,
+   "original_price": null,
+   "description": "Pick any open desk, every day.",
+   "features": [
+    "Flexible seating",
+    "High-speed Wi-Fi",
+    "Beverages included",
+    "Meeting room on demand"
+   ],
+   "featured": false,
+   "sort": 2,
+   "active": true
+  },
+  {
+   "id": 3,
+   "slug": "gold-dedicated-desk",
+   "name": "Dedicated Desk",
+   "brand_id": 1,
+   "kind": "dedicated_desk",
+   "billing_unit": "month",
+   "price": 5500,
+   "original_price": null,
+   "description": "Your own desk and chair, ready every morning.",
+   "features": [
+    "Reserved desk",
+    "Locker facility",
+    "Courier handling",
+    "Beverages included"
+   ],
+   "featured": true,
+   "sort": 3,
+   "active": true
+  },
+  {
+   "id": 4,
+   "slug": "gold-private-cabin",
+   "name": "Private Cabin",
+   "brand_id": 1,
+   "kind": "private_cabin",
+   "billing_unit": "month",
+   "price": 6500,
+   "original_price": null,
+   "description": "A lockable cabin for your team. Priced per seat.",
+   "features": [
+    "Private, lockable space",
+    "Printer and scanner",
+    "Housekeeping",
+    "24x7 security and CCTV"
+   ],
+   "featured": false,
+   "sort": 4,
+   "active": true
+  },
+  {
+   "id": 5,
+   "slug": "gold-manager-cabin",
+   "name": "Manager Cabin",
+   "brand_id": 1,
+   "kind": "manager_cabin",
+   "billing_unit": "month",
+   "price": 12000,
+   "original_price": null,
+   "description": "A single executive cabin with visitor seating.",
+   "features": [
+    "Executive desk",
+    "Visitor chairs",
+    "Locker facility",
+    "Beverages included"
+   ],
+   "featured": false,
+   "sort": 5,
+   "active": true
+  },
+  {
+   "id": 6,
+   "slug": "gold-meeting-room",
+   "name": "Meeting Room",
+   "brand_id": 1,
+   "kind": "meeting_room",
+   "billing_unit": "hour",
+   "price": 399,
+   "original_price": null,
+   "description": "Book by the hour for meetings, interviews and trainings.",
+   "features": [
+    "Display screen",
+    "Whiteboard",
+    "High-speed Wi-Fi"
+   ],
+   "featured": false,
+   "sort": 6,
+   "active": true
+  },
+  {
+   "id": 7,
+   "slug": "platinum-hot-desk",
+   "name": "Hot Desk",
+   "brand_id": 2,
+   "kind": "hot_desk",
+   "billing_unit": "month",
+   "price": 5999,
+   "original_price": null,
+   "description": "Flexible seating in our newest interiors.",
+   "features": [
+    "Flexible seating",
+    "Ergonomic chairs",
+    "Beverages included",
+    "Meeting room on demand"
+   ],
+   "featured": false,
+   "sort": 12,
+   "active": true
+  },
+  {
+   "id": 8,
+   "slug": "platinum-dedicated-desk",
+   "name": "Dedicated Desk",
+   "brand_id": 2,
+   "kind": "dedicated_desk",
+   "billing_unit": "month",
+   "price": 6999,
+   "original_price": null,
+   "description": "A reserved ergonomic desk in a premium space.",
+   "features": [
+    "Reserved ergonomic desk",
+    "Locker facility",
+    "Courier handling",
+    "Priority support"
+   ],
+   "featured": true,
+   "sort": 13,
+   "active": true
+  },
+  {
+   "id": 9,
+   "slug": "platinum-private-cabin",
+   "name": "Private Cabin",
+   "brand_id": 2,
+   "kind": "private_cabin",
+   "billing_unit": "month",
+   "price": 8500,
+   "original_price": null,
+   "description": "Glass cabins for teams. Priced per seat.",
+   "features": [
+    "Glass private cabin",
+    "Conference room access",
+    "Printer and scanner",
+    "24x7 security and CCTV"
+   ],
+   "featured": false,
+   "sort": 14,
+   "active": true
+  },
+  {
+   "id": 10,
+   "slug": "platinum-manager-cabin",
+   "name": "Manager Cabin",
+   "brand_id": 2,
+   "kind": "manager_cabin",
+   "billing_unit": "month",
+   "price": 16000,
+   "original_price": null,
+   "description": "A refined private office for leaders.",
+   "features": [
+    "Executive desk",
+    "Visitor seating",
+    "Priority meeting room booking"
+   ],
+   "featured": false,
+   "sort": 15,
+   "active": true
+  },
+  {
+   "id": 11,
+   "slug": "platinum-meeting-room",
+   "name": "Conference Room",
+   "brand_id": 2,
+   "kind": "meeting_room",
+   "billing_unit": "hour",
+   "price": 599,
+   "original_price": null,
+   "description": "A boardroom-style conference room by the hour.",
+   "features": [
+    "Large display",
+    "Whiteboard",
+    "Seats up to 10"
+   ],
+   "featured": false,
+   "sort": 16,
+   "active": true
+  },
+  {
+   "id": 12,
+   "slug": "virtual-office",
+   "name": "Virtual Office",
+   "brand_id": null,
+   "kind": "virtual_office",
+   "billing_unit": "year",
+   "price": 11999,
+   "original_price": null,
+   "description": "A professional business address with mail handling.",
+   "features": [
+    "Business address",
+    "Mail and courier handling",
+    "Meeting rooms on demand"
+   ],
+   "featured": false,
+   "sort": 20,
+   "active": true
+  },
+  {
+   "id": 13,
+   "slug": "managed-office",
+   "name": "Managed Office",
+   "brand_id": null,
+   "kind": "managed_office",
+   "billing_unit": "quote",
+   "price": 0,
+   "original_price": null,
+   "description": "A customised, branded office run for you end to end.",
+   "features": [
+    "Design and fit-out",
+    "All-inclusive rent",
+    "On-site management"
+   ],
+   "featured": false,
+   "sort": 21,
+   "active": true
+  }
+ ],
+ "offers": [
+  {
+   "id": 1,
+   "slug": "day-pass-99",
+   "title": "Day Pass at just ₹99",
+   "subtitle": "A full day of focused work for less than a café bill.",
+   "description": "Book a day pass online and pay at the centre. Includes Wi-Fi, a desk, power backup and beverages.",
+   "badge": "Limited offer",
+   "code": "",
+   "discount_type": "none",
+   "discount_value": 0,
+   "kind": "day_pass",
+   "valid_from": null,
+   "valid_to": null,
+   "image_url": "https://work2gather.in/wp-content/uploads/2024/10/IMG-20241021-WA0020-scaled.jpg",
+   "show_banner": true,
+   "sort": 1,
+   "active": true
+  }
+ ],
+ "amenities": [
+  {
+   "id": 1,
+   "name": "High-speed internet",
+   "icon": "wifi",
+   "description": "",
+   "sort": 0,
+   "active": true
+  },
+  {
+   "id": 2,
+   "name": "Tea, coffee & beverages",
+   "icon": "coffee",
+   "description": "",
+   "sort": 1,
+   "active": true
+  },
+  {
+   "id": 3,
+   "name": "Power backup",
+   "icon": "zap",
+   "description": "",
+   "sort": 2,
+   "active": true
+  },
+  {
+   "id": 4,
+   "name": "Conference room",
+   "icon": "presentation",
+   "description": "",
+   "sort": 3,
+   "active": true
+  },
+  {
+   "id": 5,
+   "name": "Printer & scanner",
+   "icon": "printer",
+   "description": "",
+   "sort": 4,
+   "active": true
+  },
+  {
+   "id": 6,
+   "name": "Locker facility",
+   "icon": "lock",
+   "description": "",
+   "sort": 5,
+   "active": true
+  },
+  {
+   "id": 7,
+   "name": "Cafeteria",
+   "icon": "utensils",
+   "description": "",
+   "sort": 6,
+   "active": true
+  },
+  {
+   "id": 8,
+   "name": "Parking",
+   "icon": "car",
+   "description": "",
+   "sort": 7,
+   "active": true
+  },
+  {
+   "id": 9,
+   "name": "Courier handling",
+   "icon": "package",
+   "description": "",
+   "sort": 8,
+   "active": true
+  },
+  {
+   "id": 10,
+   "name": "24x7 security & CCTV",
+   "icon": "shield",
+   "description": "",
+   "sort": 9,
+   "active": true
+  },
+  {
+   "id": 11,
+   "name": "Office assistant",
+   "icon": "user",
+   "description": "",
+   "sort": 10,
+   "active": true
+  },
+  {
+   "id": 12,
+   "name": "Pure drinking water",
+   "icon": "droplet",
+   "description": "",
+   "sort": 11,
+   "active": true
+  }
+ ],
+ "gallery": [
+  {
+   "id": 1,
+   "image_url": "https://work2gather.in/wp-content/uploads/2024/10/IMG-20241021-WA0010-scaled.jpg",
+   "caption": "Reception corridor",
+   "category": "interiors",
+   "location_id": null,
+   "sort": 0,
+   "active": true
+  },
+  {
+   "id": 2,
+   "image_url": "https://work2gather.in/wp-content/uploads/2024/10/IMG-20241021-WA0046-scaled.jpg",
+   "caption": "Conference room",
+   "category": "meeting",
+   "location_id": null,
+   "sort": 1,
+   "active": true
+  },
+  {
+   "id": 3,
+   "image_url": "https://work2gather.in/wp-content/uploads/2024/10/IMG-20241021-WA0014-scaled.jpg",
+   "caption": "Glass cabins",
+   "category": "cabins",
+   "location_id": null,
+   "sort": 2,
+   "active": true
+  },
+  {
+   "id": 4,
+   "image_url": "https://work2gather.in/wp-content/uploads/2024/10/IMG-20241021-WA0038-scaled.jpg",
+   "caption": "Team workstations",
+   "category": "workspace",
+   "location_id": null,
+   "sort": 3,
+   "active": true
+  },
+  {
+   "id": 5,
+   "image_url": "https://work2gather.in/wp-content/uploads/2024/01/Branch2-7.jpg",
+   "caption": "Open coworking floor",
+   "category": "workspace",
+   "location_id": null,
+   "sort": 4,
+   "active": true
+  },
+  {
+   "id": 6,
+   "image_url": "https://work2gather.in/wp-content/uploads/2024/10/IMG-20241021-WA0029-scaled.jpg",
+   "caption": "Private team room",
+   "category": "cabins",
+   "location_id": null,
+   "sort": 5,
+   "active": true
+  },
+  {
+   "id": 7,
+   "image_url": "https://work2gather.in/wp-content/uploads/2024/01/Branch1-1.jpg",
+   "caption": "Manager cabin",
+   "category": "cabins",
+   "location_id": null,
+   "sort": 6,
+   "active": true
+  },
+  {
+   "id": 8,
+   "image_url": "https://work2gather.in/wp-content/uploads/2024/01/Branch1-4.jpg",
+   "caption": "Meeting table",
+   "category": "meeting",
+   "location_id": null,
+   "sort": 7,
+   "active": true
+  },
+  {
+   "id": 9,
+   "image_url": "https://work2gather.in/wp-content/uploads/2024/01/Branch2-9.jpg",
+   "caption": "Dedicated desks",
+   "category": "workspace",
+   "location_id": null,
+   "sort": 8,
+   "active": true
+  },
+  {
+   "id": 10,
+   "image_url": "https://work2gather.in/wp-content/uploads/2024/10/IMG-20241021-WA0039-scaled.jpg",
+   "caption": "Bright workstations",
+   "category": "workspace",
+   "location_id": null,
+   "sort": 9,
+   "active": true
+  },
+  {
+   "id": 11,
+   "image_url": "https://work2gather.in/wp-content/uploads/2024/10/IMG-20241021-WA0007-scaled.jpg",
+   "caption": "Entrance",
+   "category": "interiors",
+   "location_id": null,
+   "sort": 10,
+   "active": true
+  },
+  {
+   "id": 12,
+   "image_url": "https://work2gather.in/wp-content/uploads/2024/10/IMG-20241021-WA0047-1-scaled.jpg",
+   "caption": "Quiet work room",
+   "category": "workspace",
+   "location_id": null,
+   "sort": 11,
+   "active": true
+  }
+ ],
+ "testimonials": [
+  {
+   "id": 1,
+   "name": "Yuvaraj",
+   "role": "Freelancer",
+   "quote": "The attention to detail, from the modern office layout to the well-equipped meeting rooms, has made my client meetings more impressive.",
+   "image_url": "",
+   "rating": 5,
+   "sort": 0,
+   "active": true
+  },
+  {
+   "id": 2,
+   "name": "John",
+   "role": "BDA, Leventm",
+   "quote": "Work2Gather offers more than just desks. The flexible plans allowed us to scale seamlessly and the facilities give clients a professional impression.",
+   "image_url": "",
+   "rating": 5,
+   "sort": 1,
+   "active": true
+  },
+  {
+   "id": 3,
+   "name": "Babu",
+   "role": "BDM, Thanya Tech",
+   "quote": "High-speed internet, tech-friendly amenities and a collaborative environment. Being around other professionals has lifted my focus.",
+   "image_url": "",
+   "rating": 5,
+   "sort": 2,
+   "active": true
+  },
+  {
+   "id": 4,
+   "name": "Manikandan",
+   "role": "BM, DB Group",
+   "quote": "The flexibility of the plans let me shape the workspace as my team grew, and the central location is a huge plus.",
+   "image_url": "",
+   "rating": 5,
+   "sort": 3,
+   "active": true
+  },
+  {
+   "id": 5,
+   "name": "Pawan",
+   "role": "Freelancer",
+   "quote": "The vibrant atmosphere and well-designed workspaces have boosted my productivity. Networking here has led to real collaborations.",
+   "image_url": "",
+   "rating": 5,
+   "sort": 4,
+   "active": true
+  },
+  {
+   "id": 6,
+   "name": "Gautam Singh",
+   "role": "MD, Quick People",
+   "quote": "Positive energy, a diverse community and well-designed spaces. The community managers are always there to help.",
+   "image_url": "",
+   "rating": 5,
+   "sort": 5,
+   "active": true
+  }
+ ],
+ "clients": [
+  {
+   "id": 1,
+   "name": "Leventm",
+   "logo_url": "https://work2gather.in/wp-content/uploads/2023/12/leventm-logo1.png",
+   "sort": 0,
+   "active": true
+  },
+  {
+   "id": 2,
+   "name": "IndiaMART",
+   "logo_url": "https://work2gather.in/wp-content/uploads/2023/12/indiamart.png",
+   "sort": 1,
+   "active": true
+  },
+  {
+   "id": 3,
+   "name": "Quick People",
+   "logo_url": "https://work2gather.in/wp-content/uploads/2023/12/qp-logo.png",
+   "sort": 2,
+   "active": true
+  },
+  {
+   "id": 4,
+   "name": "Givven",
+   "logo_url": "https://work2gather.in/wp-content/uploads/2023/12/givven.png",
+   "sort": 3,
+   "active": true
+  },
+  {
+   "id": 5,
+   "name": "Kirtilals",
+   "logo_url": "https://work2gather.in/wp-content/uploads/2023/12/Kirtilas.png",
+   "sort": 4,
+   "active": true
+  },
+  {
+   "id": 6,
+   "name": "Info Skies",
+   "logo_url": "https://work2gather.in/wp-content/uploads/2023/12/info-skies.png",
+   "sort": 5,
+   "active": true
+  },
+  {
+   "id": 7,
+   "name": "DB Group",
+   "logo_url": "https://work2gather.in/wp-content/uploads/2023/12/db-group.png",
+   "sort": 6,
+   "active": true
+  },
+  {
+   "id": 8,
+   "name": "Green Catalyst",
+   "logo_url": "https://work2gather.in/wp-content/uploads/2023/12/Green-catalist.png",
+   "sort": 7,
+   "active": true
+  },
+  {
+   "id": 9,
+   "name": "Arog",
+   "logo_url": "https://work2gather.in/wp-content/uploads/2023/12/arog.png",
+   "sort": 8,
+   "active": true
+  },
+  {
+   "id": 10,
+   "name": "Thanya Tech",
+   "logo_url": "https://work2gather.in/wp-content/uploads/2023/12/thanyatech.png",
+   "sort": 9,
+   "active": true
+  }
+ ],
+ "faqs": [
+  {
+   "id": 1,
+   "question": "What does the ₹99 day pass include?",
+   "answer": "A desk for the working day with high-speed Wi-Fi, power backup, tea and coffee. Book online, then pay at the centre.",
+   "sort": 0,
+   "active": true
+  },
+  {
+   "id": 2,
+   "question": "How do I book a seat?",
+   "answer": "Choose a centre and plan on the booking page, pick your date and share your contact details. You get a booking reference immediately.",
+   "sort": 1,
+   "active": true
+  },
+  {
+   "id": 3,
+   "question": "Do I pay online?",
+   "answer": "No online payment is needed to reserve. You pay at the centre.",
+   "sort": 2,
+   "active": true
+  },
+  {
+   "id": 4,
+   "question": "What is the difference between W2G Gold and W2G Platinum?",
+   "answer": "Gold is our lively, great-value coworking. Platinum is our newest and most refined space, with glass cabins and a boardroom-style conference room.",
+   "sort": 3,
+   "active": true
+  },
+  {
+   "id": 5,
+   "question": "Can I get an office for my whole team?",
+   "answer": "Yes. We offer private cabins and fully managed offices designed and run around your team. Send an enquiry and we will propose options.",
+   "sort": 4,
+   "active": true
+  },
+  {
+   "id": 6,
+   "question": "Can I use the address for my business registration?",
+   "answer": "Our virtual office plan provides a business address and mail handling. Ask our team which documents are available for your registration.",
+   "sort": 5,
+   "active": true
+  },
+  {
+   "id": 7,
+   "question": "Can I cancel a booking?",
+   "answer": "Yes, before the start date, from the Manage Booking page using your reference and phone number.",
+   "sort": 6,
+   "active": true
+  }
+ ],
+ "pages": [
+  {
+   "id": 1,
+   "slug": "day-pass",
+   "type": "solution",
+   "title": "Day Pass",
+   "headline": "Your office for the day, at ₹99",
+   "summary": "Walk in, pick a desk and get a full day of focused work.",
+   "body": "## Perfect for\n- Freelancers and remote employees who need a break from home\n- Visitors to Bengaluru with work to finish\n- Anyone who wants to try Work2Gather before choosing a monthly plan\n\n## How it works\n1. Pick a centre and date online.\n2. Share your name and phone number.\n3. Show your booking reference at the centre and pay there.",
+   "image_url": "https://work2gather.in/wp-content/uploads/2024/10/IMG-20241021-WA0020-scaled.jpg",
+   "plan_kinds": [
+    "day_pass"
+   ],
+   "seo_title": "₹99 Coworking Day Pass in Bangalore | Work2Gather",
+   "seo_description": "Book a coworking day pass in Kasturi Nagar or Rajaji Nagar, Bengaluru for ₹99. Wi-Fi, desk, power backup and beverages. Reserve online.",
+   "sort": 0,
+   "active": true
+  },
+  {
+   "id": 2,
+   "slug": "coworking",
+   "type": "solution",
+   "title": "Coworking",
+   "headline": "Desks that grow with you",
+   "summary": "Hot desks for flexibility, dedicated desks for routine.",
+   "body": "## Hot desk\nSit anywhere that is free. Best when your days vary.\n\n## Dedicated desk\nA desk that is yours alone, with locker facility. Best when you come in most days.\n\n## What comes with both\nHigh-speed internet, power backup, tea and coffee, housekeeping, security and access to meeting rooms by the hour.",
+   "image_url": "https://work2gather.in/wp-content/uploads/2024/01/Branch2-7.jpg",
+   "plan_kinds": [
+    "hot_desk",
+    "dedicated_desk"
+   ],
+   "seo_title": "Coworking Space in Kasturi Nagar & Rajaji Nagar | Work2Gather",
+   "seo_description": "Hot desks and dedicated desks in Bengaluru with fast internet, power backup and meeting rooms. Flexible monthly coworking plans.",
+   "sort": 1,
+   "active": true
+  },
+  {
+   "id": 3,
+   "slug": "private-cabins",
+   "type": "solution",
+   "title": "Private Cabins",
+   "headline": "A door that closes, a team that clicks",
+   "summary": "Lockable cabins for teams and leaders, without the hassle of a lease.",
+   "body": "## For teams\nPrivate cabins are priced per seat, so you pay for the people you have.\n\n## For leaders\nManager cabins give you a desk, visitor seating and quiet for important calls.\n\n## Included\nInternet, power backup, housekeeping, printer access, security and beverages.",
+   "image_url": "https://work2gather.in/wp-content/uploads/2024/10/IMG-20241021-WA0029-scaled.jpg",
+   "plan_kinds": [
+    "private_cabin",
+    "manager_cabin"
+   ],
+   "seo_title": "Private Office Cabins in Bangalore | Work2Gather",
+   "seo_description": "Furnished private cabins and manager cabins for teams in Bengaluru. All-inclusive monthly plans.",
+   "sort": 2,
+   "active": true
+  },
+  {
+   "id": 4,
+   "slug": "meeting-rooms",
+   "type": "solution",
+   "title": "Meeting Rooms",
+   "headline": "Meet like you mean it",
+   "summary": "Book a meeting or conference room by the hour.",
+   "body": "## Good for\n- Client meetings and pitches\n- Interviews and hiring days\n- Team reviews and small trainings\n\n## Book by the hour\nPick a date, a start time and how long you need. Availability is checked as you book.",
+   "image_url": "https://work2gather.in/wp-content/uploads/2024/10/IMG-20241021-WA0046-scaled.jpg",
+   "plan_kinds": [
+    "meeting_room"
+   ],
+   "seo_title": "Meeting & Conference Room Booking in Bangalore | Work2Gather",
+   "seo_description": "Hourly meeting rooms and conference rooms in Kasturi Nagar and Rajaji Nagar with screen, whiteboard and Wi-Fi.",
+   "sort": 3,
+   "active": true
+  },
+  {
+   "id": 5,
+   "slug": "virtual-office",
+   "type": "solution",
+   "title": "Virtual Office",
+   "headline": "A business address, without the rent",
+   "summary": "A professional address, mail handling and rooms when you need them.",
+   "body": "## What you get\n- A business address for your cards, website and marketing\n- Mail and courier handling\n- Meeting rooms on a pay-as-you-use basis\n\n## Registrations\nTalk to our team about the documents available for your company or GST registration before you buy.",
+   "image_url": "https://work2gather.in/wp-content/uploads/2024/10/IMG-20241021-WA0010-scaled.jpg",
+   "plan_kinds": [
+    "virtual_office"
+   ],
+   "seo_title": "Virtual Office in Bangalore | Business Address | Work2Gather",
+   "seo_description": "Virtual office plans in Bengaluru with business address, mail handling and meeting room access.",
+   "sort": 4,
+   "active": true
+  },
+  {
+   "id": 6,
+   "slug": "managed-office",
+   "type": "solution",
+   "title": "Managed Office",
+   "headline": "Your office, run for you",
+   "summary": "We find, fit out and operate a branded office around your team.",
+   "body": "## One bill, one partner\nFurniture, internet, maintenance, housekeeping and security are all included in one rent.\n\n## How we work\n1. Tell us your team size, area and budget.\n2. We propose a space and layout.\n3. We fit it out and manage it day to day.\n\nYou keep your capital and your attention for the business.",
+   "image_url": "https://work2gather.in/wp-content/uploads/2024/10/IMG-20241021-WA0014-scaled.jpg",
+   "plan_kinds": [
+    "managed_office"
+   ],
+   "seo_title": "Managed Office Space in Bangalore | Work2Gather",
+   "seo_description": "Fully managed, customised office space for growing teams in Bengaluru with all-inclusive rent.",
+   "sort": 5,
+   "active": true
+  },
+  {
+   "id": 7,
+   "slug": "privacy",
+   "type": "legal",
+   "title": "Privacy Policy",
+   "headline": "Privacy Policy",
+   "summary": "How we handle your information.",
+   "body": "## What we collect\nWhen you book or enquire we collect your name, phone number, email, company and any notes you add.\n\nTo improve the website we record which pages are viewed and which buttons are used, along with your device type, browser, referring site and approximate city. We use a random identifier stored in your browser. We do not store your IP address and we do not use advertising cookies. If you book or enquire, that visit history may be linked to your request.\n\n## How we use it\nTo manage bookings, reply to enquiries and understand what visitors find useful. We do not sell your information.\n\n## Service providers\nOur website and data are hosted by third-party cloud providers.\n\n## Your choices\nBrowsers with Do Not Track switched on are not counted. To access or delete your information, contact us using the details on this site.",
+   "image_url": "",
+   "plan_kinds": [],
+   "seo_title": "Privacy Policy | Work2Gather",
+   "seo_description": "How Work2Gather collects and uses your information.",
+   "sort": 6,
+   "active": true
+  },
+  {
+   "id": 8,
+   "slug": "terms",
+   "type": "legal",
+   "title": "Terms",
+   "headline": "Terms of Use",
+   "summary": "The basics of booking with us.",
+   "body": "## Bookings\nOnline bookings are requests until confirmed by our team. Payment is made at the centre unless agreed otherwise.\n\n## Cancellations\nYou can cancel before the start date from the Manage Booking page. For other changes, call us.\n\n## Conduct\nPlease respect other members, the space and its equipment. We may refuse entry to anyone who disrupts others.\n\n## Prices and offers\nPrices and offers can change. Applicable taxes are extra.",
+   "image_url": "",
+   "plan_kinds": [],
+   "seo_title": "Terms of Use | Work2Gather",
+   "seo_description": "Terms for booking and using Work2Gather spaces.",
+   "sort": 7,
+   "active": true
+  }
+ ]
+}

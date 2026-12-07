@@ -1,0 +1,23 @@
+name: Auto blog
+
+# Once a day: wakes the Render server and asks it to write an article if one is due.
+# How often it actually writes is set in the admin panel.
+on:
+  schedule:
+    - cron: '30 3 * * *' # 09:00 IST
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask the API to write a post
+        env:
+          API_URL: ${{ secrets.API_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$API_URL" ]; then echo "API_URL secret not set yet, skipping."; exit 0; fi
+          curl --fail-with-body --retry 5 --retry-delay 30 --retry-all-errors --max-time 180 \
+            -X POST "$API_URL/api/cron/blog" -H "x-cron-secret: $CRON_SECRET"

@@ -1,0 +1,22 @@
+export type Brand = { id: number; slug: string; name: string; tagline: string; description: string; accent: 'gold' | 'platinum'; image_url: string; features: string[] };
+export type Location = { id: number; slug: string; name: string; brand_id: number | null; area: string; city: string; address: string; pincode: string; phone: string; map_query: string; description: string; image_url: string; seo_title: string; seo_description: string };
+export type Plan = { id: number; slug: string; name: string; brand_id: number | null; kind: string; billing_unit: 'day' | 'hour' | 'month' | 'year' | 'quote'; price: number; original_price: number | null; description: string; features: string[]; featured: boolean };
+export type Offer = { id: number; slug: string; title: string; subtitle: string; description: string; badge: string; code: string; kind: string; valid_to: string | null; image_url: string; show_banner: boolean };
+export type Photo = { id: number; image_url: string; caption: string; category: string; location_id: number | null };
+export type Page = { id: number; slug: string; type: 'solution' | 'legal'; title: string; headline: string; summary: string; body: string; image_url: string; plan_kinds: string[]; seo_title: string; seo_description: string };
+export type Site = {
+  site: Record<string, string>;
+  booking: { open_time: string; close_time: string; max_days_ahead: number; tax_percent: number; success_message: string };
+  brands: Brand[];
+  locations: Location[];
+  plans: Plan[];
+  offers: Offer[];
+  pages: Page[];
+  gallery: Photo[];
+  amenities: { id: number; name: string; icon: string; description: string }[];
+  testimonials: { id: number; name: string; role: string; quote: string; image_url: string; rating: number }[];
+  clients: { id: number; name: string; logo_url: string }[];
+  faqs: { id: number; question: string; answer: string }[];
+};
+export type PostSummary = { slug: string; title: string; excerpt: string; cover_url: string; tags: string[]; published_at: string; updated_at: string };
+export type Post = PostSummary & { content: string; seo_title: string; seo_description: string; source: string };

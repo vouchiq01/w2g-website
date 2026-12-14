@@ -94,9 +94,9 @@ export function BookingForm({ brands, locations, plans, booking, whatsapp }: Pro
         <CheckCircle2 className="mx-auto size-14 text-[#1fa855]" aria-hidden />
         <h2 className="mt-4 text-3xl font-semibold">{done.status === 'confirmed' ? 'You are booked' : 'Booking received'}</h2>
         <p className="mt-2 text-muted">{booking.success_message}</p>
-        <p className="mt-6 text-xs font-bold uppercase tracking-wider text-muted">Your reference</p>
-        <p className="font-display text-4xl font-semibold tracking-wide text-plum">{done.reference}</p>
-        <dl className="mt-6 space-y-2 rounded-2xl bg-cream p-5 text-left text-sm">
+        <p className="mt-6 text-xs font-medium uppercase tracking-wider text-muted">Your reference</p>
+        <p className="font-display text-4xl font-semibold tracking-wide text-accent-dark">{done.reference}</p>
+        <dl className="mt-6 space-y-2 rounded-xl bg-paper p-5 text-left text-sm">
           <Row label="Plan" value={done.plan_name} />
           <Row label="Centre" value={`${done.location.name}, ${done.location.area}`} />
           <Row label="When" value={when} />
@@ -188,7 +188,7 @@ export function BookingForm({ brands, locations, plans, booking, whatsapp }: Pro
           <input aria-label="Offer code" placeholder="Offer code" className="field !py-2 uppercase" value={codeInput} onChange={(e) => setCodeInput(e.target.value)} />
           <button type="button" className="btn-ghost !px-4 !py-2" onClick={() => setCode(codeInput.trim())}>Apply</button>
         </div>
-        {quote?.offer_error && <p role="alert" className="mt-2 text-xs font-bold text-coral">{quote.offer_error} <button type="button" className="underline" onClick={() => { setCode(''); setCodeInput(''); }}>Remove</button></p>}
+        {quote?.offer_error && <p role="alert" className="mt-2 text-xs font-medium text-rose-600">{quote.offer_error} <button type="button" className="underline" onClick={() => { setCode(''); setCodeInput(''); }}>Remove</button></p>}
 
         <div className="mt-5 border-t border-ink/10 pt-4" aria-live="polite">
           {quote && (
@@ -196,16 +196,16 @@ export function BookingForm({ brands, locations, plans, booking, whatsapp }: Pro
               <Row label="Subtotal" value={rupees(quote.subtotal)} />
               {quote.discount > 0 && <Row label={quote.offer_title || 'Discount'} value={`− ${rupees(quote.discount)}`} />}
               {quote.tax > 0 && <Row label={`Tax (${booking.tax_percent}%)`} value={rupees(quote.tax)} />}
-              <div className="flex items-baseline justify-between pt-2"><dt className="font-bold">Total</dt><dd className="font-display text-3xl font-semibold">{rupees(quote.amount)}</dd></div>
+              <div className="flex items-baseline justify-between pt-2"><dt className="font-semibold">Total</dt><dd className="font-display text-3xl font-semibold">{rupees(quote.amount)}</dd></div>
             </dl>
           )}
-          {quote && !quote.available && <p className="mt-3 text-sm font-bold text-coral">{quote.remaining ? `Only ${quote.remaining} left for this slot.` : 'Fully booked. Try another date or centre.'}</p>}
-          {quote?.available && quote.remaining !== null && quote.remaining <= 5 && <p className="mt-3 text-sm font-bold text-gold">Only {quote.remaining} left!</p>}
-          {quoteError && <p className="mt-3 text-sm font-bold text-coral">{quoteError}</p>}
+          {quote && !quote.available && <p className="mt-3 text-sm font-medium text-rose-600">{quote.remaining ? `Only ${quote.remaining} left for this slot.` : 'Fully booked. Try another date or centre.'}</p>}
+          {quote?.available && quote.remaining !== null && <p className="mt-3 text-sm font-medium text-accent-dark">{quote.remaining} {quote.pool === 'meeting' || quote.pool === 'manager' ? 'room' : 'seat'}{quote.remaining === 1 ? '' : 's'} left for this slot.</p>}
+          {quoteError && <p className="mt-3 text-sm font-medium text-rose-600">{quoteError}</p>}
           {!quote && !quoteError && <p className="text-sm text-muted">Checking availability…</p>}
         </div>
 
-        {error && <p role="alert" className="mt-4 text-sm font-bold text-coral">{error}</p>}
+        {error && <p role="alert" className="mt-4 text-sm font-medium text-rose-600">{error}</p>}
         <button type="submit" disabled={!ready || sending} className="btn-primary mt-5 w-full" data-track="Booking: Confirm">{sending ? 'Booking…' : 'Confirm booking'}</button>
         <p className="mt-3 text-center text-xs text-muted">No online payment. Pay at the centre.</p>
       </aside>
@@ -214,14 +214,14 @@ export function BookingForm({ brands, locations, plans, booking, whatsapp }: Pro
 }
 
 function Row({ label, value }: { label: string; value?: string }) {
-  return <div className="flex justify-between gap-4"><dt className="text-muted">{label}</dt><dd className="text-right font-bold">{value}</dd></div>;
+  return <div className="flex justify-between gap-4"><dt className="text-muted">{label}</dt><dd className="text-right font-medium">{value}</dd></div>;
 }
 
 function Choice({ name, checked, onChange, title, sub }: { name: string; checked: boolean; onChange: () => void; title: string; sub: string }) {
   return (
-    <label className={`cursor-pointer rounded-2xl border-2 p-4 transition has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-plum ${checked ? 'border-coral bg-coral/5' : 'border-ink/10 hover:border-ink/30'}`}>
+    <label className={`cursor-pointer rounded-xl border-2 p-4 transition has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ink ${checked ? 'border-ink bg-accent/25' : 'border-ink/10 hover:border-ink/30'}`}>
       <input type="radio" name={`choice-${name}`} checked={checked} onChange={onChange} className="sr-only" />
-      <span className="block font-bold">{title}</span>
+      <span className="block font-medium">{title}</span>
       <span className="mt-0.5 block text-sm text-muted">{sub}</span>
     </label>
   );
@@ -232,9 +232,9 @@ function Stepper({ label, value, max, onChange }: { label: string; value: number
     <div role="group" aria-label={label}>
       <span className="label">{label}</span>
       <div className="flex items-center justify-between rounded-xl border border-ink/15 bg-white p-1.5">
-        <button type="button" className="rounded-lg bg-sand p-2 disabled:opacity-40" disabled={value <= 1} onClick={() => onChange(value - 1)} aria-label={`Decrease: ${label}`}><Minus className="size-4" /></button>
-        <output className="font-bold">{value}</output>
-        <button type="button" className="rounded-lg bg-sand p-2 disabled:opacity-40" disabled={value >= max} onClick={() => onChange(value + 1)} aria-label={`Increase: ${label}`}><Plus className="size-4" /></button>
+        <button type="button" className="rounded-lg bg-mist p-2 disabled:opacity-40" disabled={value <= 1} onClick={() => onChange(value - 1)} aria-label={`Decrease: ${label}`}><Minus className="size-4" /></button>
+        <output className="font-medium">{value}</output>
+        <button type="button" className="rounded-lg bg-mist p-2 disabled:opacity-40" disabled={value >= max} onClick={() => onChange(value + 1)} aria-label={`Increase: ${label}`}><Plus className="size-4" /></button>
       </div>
     </div>
   );

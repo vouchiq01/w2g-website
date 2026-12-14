@@ -21,7 +21,7 @@ export default function Account() {
         <label><span className="label">Current password</span><input name="current" type="password" required autoComplete="current-password" className="field" /></label>
         <label><span className="label">New password (8+ characters)</span><input name="next" type="password" required minLength={8} autoComplete="new-password" className="field" /></label>
         <button className={`${btn} btn-primary justify-self-start`}>Change password</button>
-        <span role="status" className="text-sm font-bold text-muted">{status}</span>
+        <span role="status" className="text-sm font-medium text-muted">{status}</span>
       </form>
       {user?.role === 'owner' && <Team me={user.id} />}
     </>
@@ -40,7 +40,7 @@ function Team({ me }: { me: number }) {
         {data?.map((u) => (
           <li key={u.id} className="flex justify-between gap-3 py-2">
             <span><b>{u.name || u.email}</b> · {u.email} · {u.role}</span>
-            {u.id !== me && <button type="button" className="font-bold text-coral" onClick={() => { if (confirm(`Remove ${u.email}?`)) admin.del(`/users/${u.id}`).then(reload).catch((e) => setMessage(e.message)); }}>Remove</button>}
+            {u.id !== me && <button type="button" className="font-medium text-rose-600" onClick={() => { if (confirm(`Remove ${u.email}?`)) admin.del(`/users/${u.id}`).then(reload).catch((e) => setMessage(e.message)); }}>Remove</button>}
           </li>
         ))}
       </ul>

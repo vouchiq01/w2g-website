@@ -153,3 +153,26 @@ test('near-duplicate blog titles are detected', () => {
   assert.equal(tooSimilar('How to choose a coworking space in Bengaluru', ['How to Choose a Coworking Space in Bengaluru']), true);
   assert.equal(tooSimilar('Virtual office basics for small companies', ['How to choose a coworking space in Bengaluru']), false);
 });
+
+test('day pass availability counts down as seats are booked', async () => {
+  const date = addDays(todayIST(), 9);
+  const centreId = centre('rajaji-nagar').id;
+  const read = async () => (await call(`/api/availability/day-pass?date=${date}`)).data;
+
+  const before = await read();
+  assert.equal(before.plan_id, plan('day-pass').id);
+  assert.equal(before.centres.length, 4);
+  const start = before.centres.find((c) => c.location_id === centreId);
+  assert.equal(start.left, start.total);
+
+  const booked = await call('/api/bookings', {
+    method: 'POST',
+    body: { plan_id: before.plan_id, location_id: centreId, start_date: date, seats: 3, name: 'Seat Counter', phone: '9876500000' },
+  });
+  assert.equal(booked.status, 201);
+  assert.equal((await read()).centres.find((c) => c.location_id === centreId).left, start.total - 3);
+
+  const past = (await call('/api/availability/day-pass?date=2020-01-01')).data;
+  assert.equal(past.centres.length, 0);
+  assert.ok(past.message);
+});

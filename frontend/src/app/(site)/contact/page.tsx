@@ -22,9 +22,9 @@ export default async function Contact() {
             { Icon: MessageCircle, title: 'WhatsApp', value: 'Chat with our team', href: waHref(site.whatsapp) },
             { Icon: Mail, title: 'Email', value: site.email, href: `mailto:${site.email}` },
           ].map(({ Icon, title, value, href }) => (
-            <a key={title} href={href} className="card flex items-center gap-4 p-5 hover:border-coral">
-              <span className="rounded-2xl bg-plum/8 p-3 text-plum"><Icon aria-hidden /></span>
-              <span><span className="block text-xs font-bold uppercase tracking-wider text-muted">{title}</span><span className="font-bold">{value}</span></span>
+            <a key={title} href={href} className="card flex items-center gap-4 p-5 hover:border-ink">
+              <span className="rounded-xl bg-accent/40 p-3 text-accent-dark"><Icon aria-hidden /></span>
+              <span><span className="block text-xs font-medium uppercase tracking-wider text-muted">{title}</span><span className="font-medium">{value}</span></span>
             </a>
           ))}
           <div className="card p-5 text-sm">

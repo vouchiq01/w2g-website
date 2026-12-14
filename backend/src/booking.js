@@ -141,6 +141,28 @@ export async function remaining(quote, q = query, excludeId = 0) {
 
 export const needed = (quote) => (quote.pool === 'meeting' || quote.pool === 'manager' ? 1 : quote.seats);
 
+// Day pass seats left at every centre on one date, for the booking box on the home page.
+export async function dayPassAvailability(date) {
+  const plan = await one("select * from plans where kind = 'day_pass' and active order by sort, id limit 1");
+  const today = todayIST();
+  if (!plan) return { date, today, plan_id: null, message: '', centres: [] };
+  const locations = await query('select id, brand_id from locations where active order by sort, id');
+  const centres = [];
+  let message = '';
+  for (const location of locations) {
+    if (plan.brand_id && plan.brand_id !== location.brand_id) continue;
+    try {
+      const { quote } = await buildQuote({ plan_id: plan.id, location_id: location.id, start_date: date });
+      const inventory = await one('select units from inventory where location_id = $1 and pool = $2', [location.id, quote.pool]);
+      centres.push({ location_id: location.id, total: inventory?.units || 0, left: await remaining(quote) });
+    } catch (err) {
+      if (!(err instanceof HttpError)) throw err;
+      message = err.message; // closed that day, past date and so on
+    }
+  }
+  return { date, today, plan_id: plan.id, message, centres };
+}
+
 const ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 const reference = () => `W2G-${[...crypto.randomBytes(6)].map((b) => ALPHABET[b % ALPHABET.length]).join('')}`;
 

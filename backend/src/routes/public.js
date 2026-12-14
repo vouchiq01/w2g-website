@@ -4,7 +4,7 @@ import { rateLimit } from 'express-rate-limit';
 import { z } from 'zod';
 import { config } from '../config.js';
 import { query, one, insert } from '../db.js';
-import { buildQuote, createBooking, remaining, needed, getSetting } from '../booking.js';
+import { buildQuote, createBooking, remaining, needed, getSetting, dayPassAvailability } from '../booking.js';
 import { runAutoBlog } from '../blog.js';
 import { HttpError, bad, todayIST } from '../util.js';
 
@@ -80,6 +80,12 @@ publicRouter.post('/quote', async (req, res) => {
   const { quote } = await buildQuote(input);
   const left = await remaining(quote);
   res.json({ ...quote, remaining: left, available: left === null || left >= needed(quote) });
+});
+
+publicRouter.get('/availability/day-pass', async (req, res) => {
+  const date = typeof req.query.date === 'string' && req.query.date ? req.query.date.slice(0, 10) : todayIST();
+  res.set('Cache-Control', 'no-store');
+  res.json(await dayPassAvailability(date));
 });
 
 publicRouter.post('/bookings', submitLimit, async (req, res) => {

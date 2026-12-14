@@ -59,11 +59,11 @@ export default function Bookings() {
               {data.length === 0 && <tr><td colSpan={8} className="p-6 text-center text-muted">No bookings match.</td></tr>}
               {data.map((b) => (
                 <tr key={b.id} className="align-top">
-                  <td className="px-3 py-3 font-bold">{b.reference}<span className="block text-xs font-normal text-muted">{b.source}</span></td>
+                  <td className="px-3 py-3 font-medium">{b.reference}<span className="block text-xs font-normal text-muted">{b.source}</span></td>
                   <td className="px-3 py-3">{b.name}<span className="block text-muted">{b.phone}</span></td>
                   <td className="px-3 py-3">{b.plan_name}{b.seats > 1 ? ` × ${b.seats}` : ''}<span className="block text-muted">{b.location_name}</span></td>
                   <td className="px-3 py-3 whitespace-nowrap">{niceDate(b.start_date)}<span className="block text-muted">{b.start_time ? `${b.start_time}–${b.end_time}` : b.end_date !== b.start_date ? `to ${niceDate(b.end_date)}` : ''}</span></td>
-                  <td className="px-3 py-3 font-bold">{rupees(b.amount)}</td>
+                  <td className="px-3 py-3 font-medium">{rupees(b.amount)}</td>
                   <td className="px-3 py-3">
                     <select aria-label={`Status of ${b.reference}`} className="rounded-lg border border-ink/15 bg-white px-2 py-1" value={b.status} onChange={(e) => change(b.id, { status: e.target.value })}>
                       {STATUSES.map((s) => <option key={s} value={s}>{s.replace('_', ' ')}</option>)}
@@ -75,7 +75,7 @@ export default function Bookings() {
                       {PAYMENTS.map((s) => <option key={s}>{s}</option>)}
                     </select>
                   </td>
-                  <td className="px-3 py-3"><button type="button" className="font-bold text-plum" onClick={() => setEditing(b)}>Open</button></td>
+                  <td className="px-3 py-3"><button type="button" className="font-medium text-accent-dark" onClick={() => setEditing(b)}>Open</button></td>
                 </tr>
               ))}
             </tbody>
@@ -97,7 +97,7 @@ function Details({ booking, onClose, onSaved }: { booking: any; onClose: () => v
   return (
     <Modal title={booking.reference} onClose={onClose}>
       <p className="text-sm text-muted">{booking.plan_name} · {booking.location_name} · {niceDate(booking.start_date)} {booking.start_time}</p>
-      {booking.notes && <p className="mt-2 rounded-xl bg-sand p-3 text-sm">Customer note: {booking.notes}</p>}
+      {booking.notes && <p className="mt-2 rounded-xl bg-mist p-3 text-sm">Customer note: {booking.notes}</p>}
       <form className="mt-4 grid gap-3 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); run(() => admin.patch(`/bookings/${booking.id}`, form)); }}>
         {(['name', 'phone', 'email', 'company', 'amount', 'payment_method'] as const).map((key) => (
           <label key={key}><span className="label">{key.replace('_', ' ')}</span><input className="field" type={key === 'amount' ? 'number' : 'text'} step="0.01" value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} /></label>
@@ -107,7 +107,7 @@ function Details({ booking, onClose, onSaved }: { booking: any; onClose: () => v
         <div className="flex flex-wrap gap-2 sm:col-span-2">
           <button className={`${btn} btn-primary`}>Save</button>
           <a className={`${btn} btn-ghost`} target="_blank" rel="noopener noreferrer" href={waHref(booking.phone.replace(/\D/g, '').replace(/^(\d{10})$/, '91$1'), `Hi ${booking.name}, about your Work2Gather booking ${booking.reference}:`)}>WhatsApp</a>
-          {user?.role === 'owner' && <button type="button" className={`${btn} text-coral`} onClick={() => { if (confirm('Delete this booking permanently?')) run(() => admin.del(`/bookings/${booking.id}`)); }}>Delete</button>}
+          {user?.role === 'owner' && <button type="button" className={`${btn} text-rose-600`} onClick={() => { if (confirm('Delete this booking permanently?')) run(() => admin.del(`/bookings/${booking.id}`)); }}>Delete</button>}
         </div>
       </form>
     </Modal>

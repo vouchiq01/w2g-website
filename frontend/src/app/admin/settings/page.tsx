@@ -45,7 +45,7 @@ function Section({ id, title, initial }: { id: string; title: string; initial: R
       <h2 className="text-lg font-semibold">{title}</h2>
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         {Object.entries(form).map(([k, v]) => {
-          if (typeof v === 'boolean') return <label key={k} className="flex items-center gap-3 text-sm font-bold"><input type="checkbox" className="size-5 accent-plum" checked={v} onChange={(e) => set(k, e.target.checked)} />{label(k)}</label>;
+          if (typeof v === 'boolean') return <label key={k} className="flex items-center gap-3 text-sm font-medium"><input type="checkbox" className="size-5 accent-ink" checked={v} onChange={(e) => set(k, e.target.checked)} />{label(k)}</label>;
           if (k.endsWith('image_url') || k === 'logo_url') return <div key={k}><span className="label">{label(k)}</span><ImageField value={String(v)} onChange={(url) => set(k, url)} /></div>;
           const long = ['about_body', 'hero_subtitle', 'seo_description', 'seo_keywords', 'success_message', 'tone', 'footer_note'].includes(k);
           return (
@@ -59,7 +59,7 @@ function Section({ id, title, initial }: { id: string; title: string; initial: R
       </div>
       <div className="mt-4 flex items-center gap-3">
         <button className={`${btn} btn-primary`}>Save {title.toLowerCase()}</button>
-        <span role="status" className="text-sm font-bold text-muted">{status}</span>
+        <span role="status" className="text-sm font-medium text-muted">{status}</span>
       </div>
     </form>
   );

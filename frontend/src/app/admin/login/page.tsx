@@ -24,13 +24,13 @@ export default function Login() {
   }
 
   return (
-    <main className="grid min-h-dvh place-items-center bg-ink p-4">
-      <form onSubmit={submit} className="card w-full max-w-sm space-y-4 p-8">
+    <main className="grid min-h-dvh place-items-center bg-ink p-4 text-ink">
+      <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-3xl bg-white p-8 shadow-2xl">
         <Logo />
         <h1 className="text-2xl font-semibold">Admin sign in</h1>
         <label className="block"><span className="label">Email</span><input name="email" type="email" required autoComplete="username" className="field" /></label>
         <label className="block"><span className="label">Password</span><input name="password" type="password" required autoComplete="current-password" className="field" /></label>
-        {error && <p role="alert" className="text-sm font-bold text-coral">{error}</p>}
+        {error && <p role="alert" className="text-sm font-medium text-rose-600">{error}</p>}
         <button className="btn-primary w-full" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
       </form>
     </main>

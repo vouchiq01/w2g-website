@@ -56,7 +56,7 @@ export function EnquiryForm({ locations, interests }: { locations: { id: number;
       </label>
       <label className="sm:col-span-2"><span className="label">Message</span><textarea name="message" rows={4} className="field" /></label>
       <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-      {error && <p role="alert" className="text-sm font-bold text-coral sm:col-span-2">{error}</p>}
+      {error && <p role="alert" className="text-sm font-medium text-rose-600 sm:col-span-2">{error}</p>}
       <button type="submit" disabled={state === 'sending'} className="btn-primary sm:col-span-2">{state === 'sending' ? 'Sending…' : 'Send enquiry'}</button>
     </form>
   );

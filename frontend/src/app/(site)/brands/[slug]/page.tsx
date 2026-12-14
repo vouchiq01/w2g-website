@@ -35,7 +35,7 @@ export default async function BrandPage(props: Props) {
       </PageHero>
       <section className="wrap section">
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {brand.features.map((f) => <li key={f} className="card flex gap-3 !rounded-2xl p-5 text-sm font-bold"><Check className="size-5 shrink-0 text-plum" aria-hidden />{f}</li>)}
+          {brand.features.map((f) => <li key={f} className="card flex gap-3 rounded-xl p-5 text-sm font-medium"><Check className="size-5 shrink-0 text-accent-dark" aria-hidden />{f}</li>)}
         </ul>
         <div className="mt-20">
           <Heading title={`${brand.name} plans`} />

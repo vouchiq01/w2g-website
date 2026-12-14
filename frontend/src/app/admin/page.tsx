@@ -24,21 +24,21 @@ export default function Dashboard() {
       <Title title="Dashboard" sub={niceDate(data.today)} />
       <State error={error} />
       {counts.unconfirmed_prices > 0 && (
-        <Link href="/admin/content/plans" className="mb-4 block rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm">
+        <Link href="/admin/content/plans" className="mb-4 block rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm">
           <b>{counts.unconfirmed_prices} prices are not checked yet.</b> They are starting estimates. Open Plans & rates, correct each one and tick “I have checked this price”.
         </Link>
       )}
       {(!system.openai || !system.storage || system.database !== 'Supabase') && (
-        <div className="mb-4 rounded-2xl border border-ink/10 bg-white p-4 text-sm text-muted">
+        <div className="mb-4 rounded-xl border border-ink/10 bg-white p-4 text-sm text-muted">
           <b className="text-ink">Setup:</b>{' '}
           {[!system.openai && 'add OPENAI_API_KEY to turn on the auto blog', !system.storage && 'add Supabase storage keys for photo uploads', system.database !== 'Supabase' && 'using a local database'].filter(Boolean).join(' · ')}
         </div>
       )}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {tiles.map(([label, value, href]) => (
-          <Link key={label} href={href} className={`${panel} p-4 hover:border-coral`}>
-            <p className="text-xs font-bold uppercase tracking-wider text-muted">{label}</p>
-            <p className="mt-2 text-2xl font-extrabold">{value}</p>
+          <Link key={label} href={href} className={`${panel} p-4 hover:border-ink`}>
+            <p className="text-xs font-medium uppercase tracking-wider text-muted">{label}</p>
+            <p className="mt-2 text-2xl font-medium">{value}</p>
           </Link>
         ))}
       </div>
@@ -60,7 +60,7 @@ export default function Dashboard() {
           {occupancy.map((o: any) => (
             <div key={`${o.location}-${o.pool}`} className="text-sm">
               <div className="flex justify-between gap-2"><span>{o.location} · {POOLS[o.pool] || o.pool}</span><b>{o.used}/{o.units}</b></div>
-              <div className="mt-1 h-2 rounded-full bg-sand"><div className="h-2 rounded-full bg-plum" style={{ width: `${o.units ? Math.min(100, (o.used / o.units) * 100) : 0}%` }} /></div>
+              <div className="mt-1 h-2 rounded-full bg-mist"><div className="h-2 rounded-full bg-ink" style={{ width: `${o.units ? Math.min(100, (o.used / o.units) * 100) : 0}%` }} /></div>
             </div>
           ))}
         </div>

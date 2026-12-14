@@ -75,7 +75,7 @@ function Content({ name }: { name: string }) {
         <button type="button" className={`${btn} btn-primary`} onClick={() => setEditing({})}><Plus className="size-4" aria-hidden />Add {def.singular}</button>
       </Title>
       <State error={error || rows.error} loading={!rows.data} />
-      {message && <p role="status" className="mb-4 rounded-xl bg-emerald-50 p-4 text-sm font-bold text-emerald-800">{message}</p>}
+      {message && <p role="status" className="mb-4 rounded-xl bg-emerald-50 p-4 text-sm font-medium text-emerald-800">{message}</p>}
 
       {rows.data && (
         <div className={`${panel} overflow-x-auto`}>
@@ -92,8 +92,8 @@ function Content({ name }: { name: string }) {
                 <tr key={row.id}>
                   {def.columns.map((c) => <td key={c} className="max-w-80 truncate px-3 py-2.5">{display(row, c)}</td>)}
                   <td className="whitespace-nowrap px-3 py-2.5 text-right">
-                    <button type="button" className="font-bold text-plum" onClick={() => setEditing(row)}>Edit</button>
-                    <button type="button" className="ml-4 font-bold text-coral" onClick={() => remove(row)}>Delete</button>
+                    <button type="button" className="font-medium text-accent-dark" onClick={() => setEditing(row)}>Edit</button>
+                    <button type="button" className="ml-4 font-medium text-rose-600" onClick={() => remove(row)}>Delete</button>
                   </td>
                 </tr>
               ))}
@@ -140,7 +140,7 @@ function Editor({ name, def, row, refs, onClose, onSaved }: { name: string; def:
         {def.fields.map((f) => {
           const value = form[f.name];
           if (f.type === 'boolean') {
-            return <label key={f.name} className="flex items-center gap-3 text-sm font-bold"><input type="checkbox" className="size-5 accent-plum" checked={value} onChange={(e) => set(f.name, e.target.checked)} />{f.label}</label>;
+            return <label key={f.name} className="flex items-center gap-3 text-sm font-medium"><input type="checkbox" className="size-5 accent-ink" checked={value} onChange={(e) => set(f.name, e.target.checked)} />{f.label}</label>;
           }
           const common = { className: 'field', value, required: f.required, onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => set(f.name, e.target.value) };
           return (
@@ -160,7 +160,7 @@ function Editor({ name, def, row, refs, onClose, onSaved }: { name: string; def:
           );
         })}
         <State error={error} />
-        <div className="sticky -bottom-6 -mx-6 flex gap-2 border-t border-ink/10 bg-cream px-6 py-4">
+        <div className="sticky -bottom-6 -mx-6 flex gap-2 border-t border-ink/10 bg-paper px-6 py-4">
           <button className={`${btn} btn-primary`} disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
           <button type="button" className={`${btn} btn-ghost`} onClick={onClose}>Cancel</button>
         </div>

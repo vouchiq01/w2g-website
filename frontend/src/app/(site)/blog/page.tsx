@@ -16,7 +16,7 @@ export default async function Blog() {
       <section className="wrap section grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {posts.length === 0 && <p className="lead">New articles are on the way.</p>}
         {posts.map((p) => (
-          <Link key={p.slug} href={`/blog/${p.slug}`} className="card group overflow-hidden">
+          <Link key={p.slug} href={`/blog/${p.slug}`} className="card lift group overflow-hidden">
             <div className="relative aspect-[16/10] overflow-hidden"><Photo src={p.cover_url} alt="" sizes="(max-width: 640px) 100vw, 33vw" className="transition duration-500 group-hover:scale-105" /></div>
             <div className="p-5">
               <p className="text-xs text-muted">{niceDate(p.published_at)}{p.tags[0] ? ` · ${p.tags[0]}` : ''}</p>

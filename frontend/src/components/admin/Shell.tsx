@@ -47,16 +47,16 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <div className="mb-6 hidden lg:block"><Logo /></div>
           {NAV.map(([group, links]) => (
             <nav key={group} className="mb-4" aria-label={group}>
-              <p className="mb-1 px-3 text-[11px] font-bold uppercase tracking-wider text-muted">{group}</p>
+              <p className="mb-1 px-3 text-[11px] font-medium uppercase tracking-wider text-muted">{group}</p>
               {links.map(([href, label]) => (
-                <Link key={href} href={href} className={`block rounded-lg px-3 py-1.5 text-sm font-semibold ${pathname === href ? 'bg-ink text-white' : 'hover:bg-sand'}`}>{label}</Link>
+                <Link key={href} href={href} className={`block rounded-lg px-3 py-1.5 text-sm font-semibold ${pathname === href ? 'bg-ink text-white' : 'hover:bg-mist'}`}>{label}</Link>
               ))}
             </nav>
           ))}
           <div className="border-t border-ink/10 pt-3 text-xs text-muted">
             <p className="truncate px-3">{user.email} · {user.role}</p>
-            <Link href="/" target="_blank" className="mt-2 block px-3 font-bold text-ink">View website ↗</Link>
-            <button type="button" className="mt-2 px-3 font-bold text-coral" onClick={() => { setToken(''); router.replace('/admin/login'); }}>Sign out</button>
+            <Link href="/" target="_blank" className="mt-2 block px-3 font-medium text-ink">View website ↗</Link>
+            <button type="button" className="mt-2 px-3 font-medium text-rose-600" onClick={() => { setToken(''); router.replace('/admin/login'); }}>Sign out</button>
           </div>
         </aside>
         <main className="min-w-0 p-4 sm:p-8">{children}</main>

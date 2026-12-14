@@ -12,7 +12,7 @@ export default async function Book() {
   return (
     <section className="wrap py-10 sm:py-14">
       <JsonLd data={breadcrumbs([['Book', '/book']])} />
-      <h1 className="text-4xl font-semibold sm:text-5xl">Book your space</h1>
+      <h1 className="text-5xl font-semibold sm:text-7xl">Book your space</h1>
       <p className="lead mb-10">Live availability, instant reference, pay at the centre.</p>
       <Suspense fallback={<div className="card min-h-[30rem]" />}>
         <BookingForm brands={brands} locations={locations} plans={plans} booking={booking} whatsapp={site.whatsapp} />

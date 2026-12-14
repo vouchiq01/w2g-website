@@ -7,13 +7,10 @@ export const contentType = 'image/png';
 export default function OpengraphImage() {
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: 90, background: '#17111f', color: '#fff' }}>
-        <div style={{ display: 'flex', marginBottom: 40 }}>
-          <div style={{ width: 90, height: 90, borderRadius: 45, background: '#7a3fb0' }} />
-          <div style={{ width: 90, height: 90, borderRadius: 45, background: '#e0454d', marginLeft: -30 }} />
-        </div>
-        <div style={{ display: 'flex', fontSize: 84, fontWeight: 700 }}>Work2Gather</div>
-        <div style={{ display: 'flex', fontSize: 38, marginTop: 18, color: '#d9d2e2' }}>Coworking, private cabins and managed offices in Bengaluru</div>
+      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: 90, background: 'linear-gradient(135deg, #0f172a, #134e4a)', color: '#fff' }}>
+        <div style={{ display: 'flex', width: 96, height: 96, borderRadius: 26, background: 'rgba(255,255,255,0.14)', border: '2px solid rgba(255,255,255,0.3)', fontSize: 44, fontWeight: 700, alignItems: 'center', justifyContent: 'center' }}>W2</div>
+        <div style={{ display: 'flex', fontSize: 92, fontWeight: 700, marginTop: 36, letterSpacing: -3 }}>Work2Gather</div>
+        <div style={{ display: 'flex', fontSize: 36, marginTop: 14, color: '#5eead4' }}>Coworking, private cabins and managed offices in Bengaluru</div>
       </div>
     ),
     size,

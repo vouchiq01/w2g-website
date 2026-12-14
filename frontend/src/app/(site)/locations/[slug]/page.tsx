@@ -48,25 +48,25 @@ export default async function LocationPage(props: Props) {
       }} />
       <PageHero eyebrow={`${brand?.name ?? 'Work2Gather'} · ${location.area}`} title={`Coworking at ${location.name}`} lead={location.description} image={location.image_url}>
         <Link href={`/book?location=${location.id}`} className="btn-primary">Book this centre</Link>
-        <a href={mapLink(location.map_query || location.address)} target="_blank" rel="noopener noreferrer" className="btn-light">Get directions</a>
+        <a href={mapLink(location.map_query || location.address)} target="_blank" rel="noopener noreferrer" className="btn-ghost">Get directions</a>
       </PageHero>
 
       <section className="wrap section grid gap-8 lg:grid-cols-2">
         <div className="card p-7">
           <h2 className="text-2xl font-semibold">Visit us</h2>
-          <p className="mt-5 flex gap-3"><MapPin className="mt-1 size-5 shrink-0 text-coral" aria-hidden /><span>{location.address} {location.pincode}</span></p>
-          <p className="mt-3 flex gap-3"><Phone className="mt-1 size-5 shrink-0 text-coral" aria-hidden /><a href={telHref(phone)} className="font-bold">{phone}</a></p>
-          <p className="mt-3 flex gap-3"><Clock className="mt-1 size-5 shrink-0 text-coral" aria-hidden />{site.hours_label}</p>
+          <p className="mt-5 flex gap-3"><MapPin className="mt-1 size-5 shrink-0 text-accent-dark" aria-hidden /><span>{location.address} {location.pincode}</span></p>
+          <p className="mt-3 flex gap-3"><Phone className="mt-1 size-5 shrink-0 text-accent-dark" aria-hidden /><a href={telHref(phone)} className="font-medium">{phone}</a></p>
+          <p className="mt-3 flex gap-3"><Clock className="mt-1 size-5 shrink-0 text-accent-dark" aria-hidden />{site.hours_label}</p>
           <ul className="mt-7 grid grid-cols-2 gap-3 border-t border-ink/10 pt-6 text-sm">
-            {amenities.map((a) => <li key={a.id} className="flex items-center gap-2"><Icon name={a.icon} className="size-4 text-plum" />{a.name}</li>)}
+            {amenities.map((a) => <li key={a.id} className="flex items-center gap-2"><Icon name={a.icon} className="size-4 text-accent-dark" />{a.name}</li>)}
           </ul>
         </div>
-        <iframe title={`Map of ${location.name}`} src={mapEmbed(location.map_query || location.address)} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="min-h-96 w-full rounded-3xl border-0" />
+        <iframe title={`Map of ${location.name}`} src={mapEmbed(location.map_query || location.address)} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="min-h-96 w-full rounded-xl border-0" />
       </section>
 
       {photos.length > 0 && (
         <section className="wrap grid grid-cols-2 gap-3 pb-16 md:grid-cols-4">
-          {photos.map((g) => <div key={g.id} className="relative aspect-square overflow-hidden rounded-2xl"><Photo src={g.image_url} alt={g.caption} sizes="25vw" /></div>)}
+          {photos.map((g) => <div key={g.id} className="relative aspect-square overflow-hidden rounded-xl"><Photo src={g.image_url} alt={g.caption} sizes="25vw" /></div>)}
         </section>
       )}
 

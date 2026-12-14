@@ -34,14 +34,14 @@ export default async function Solution(props: Props) {
       <JsonLd data={breadcrumbs([[page.title, `/solutions/${page.slug}`]])} />
       <PageHero eyebrow={page.title} title={page.headline || page.title} lead={page.summary} image={page.image_url}>
         <Link href={cta} className="btn-primary">{quoteOnly ? 'Get a quote' : 'Book now'}</Link>
-        <Link href="/contact" className="btn-light">Talk to us</Link>
+        <Link href="/contact" className="btn-ghost">Talk to us</Link>
       </PageHero>
       <section className="wrap section grid gap-12 lg:grid-cols-[1fr_320px]">
         <Markdown text={page.body} />
         <aside className="card h-fit p-6">
           <p className="font-display text-xl font-semibold">Available at</p>
           <ul className="mt-4 space-y-3 text-sm">
-            {locations.map((l) => <li key={l.id}><Link href={`/locations/${l.slug}`} className="font-bold hover:text-coral">{l.name}</Link><span className="block text-muted">{l.area}</span></li>)}
+            {locations.map((l) => <li key={l.id}><Link href={`/locations/${l.slug}`} className="font-medium hover:text-accent-dark">{l.name}</Link><span className="block text-muted">{l.area}</span></li>)}
           </ul>
         </aside>
       </section>

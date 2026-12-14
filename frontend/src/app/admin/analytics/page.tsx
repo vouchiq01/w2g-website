@@ -38,7 +38,7 @@ export default function Analytics() {
         <>
           <div className="grid grid-cols-3 gap-3">
             {[['Visitors', data.totals.visitors], ['Visits', data.totals.sessions], ['Page views', data.totals.pageviews]].map(([label, value]) => (
-              <div key={label} className={`${panel} p-4`}><p className="text-xs font-bold uppercase tracking-wider text-muted">{label}</p><p className="mt-2 text-2xl font-extrabold">{value}</p></div>
+              <div key={label} className={`${panel} p-4`}><p className="text-xs font-medium uppercase tracking-wider text-muted">{label}</p><p className="mt-2 text-2xl font-medium">{value}</p></div>
             ))}
           </div>
 
@@ -79,7 +79,7 @@ function Bars({ title, rows }: { title: string; rows: { label: string; value: nu
         {rows.map((r) => (
           <li key={r.label}>
             <div className="flex justify-between gap-3"><span className="truncate">{r.label}</span><b>{r.value}</b></div>
-            <div className="mt-1 h-1.5 rounded-full bg-sand"><div className="h-1.5 rounded-full bg-plum" style={{ width: `${(r.value / max) * 100}%` }} /></div>
+            <div className="mt-1 h-1.5 rounded-full bg-mist"><div className="h-1.5 rounded-full bg-ink" style={{ width: `${(r.value / max) * 100}%` }} /></div>
           </li>
         ))}
       </ul>
@@ -95,7 +95,7 @@ function Daily({ rows }: { rows: { day: string; visitors: number; pageviews: num
       <div className="mt-4 flex h-44 items-end gap-0.5 border-b border-ink/15" role="img" aria-label={`Visitors per day, highest ${max}`}>
         {rows.map((r) => (
           <div key={r.day} className="group relative flex h-full flex-1 items-end">
-            <div className="w-full rounded-t bg-plum group-hover:bg-coral" style={{ height: `${(r.visitors / max) * 100}%` }} />
+            <div className="w-full rounded-t bg-ink group-hover:bg-accent-dark" style={{ height: `${(r.visitors / max) * 100}%` }} />
             <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-ink px-2 py-1 text-xs text-white group-hover:block">
               {niceDate(r.day)}: {r.visitors} visitors, {r.pageviews} views
             </span>
@@ -122,7 +122,7 @@ function VisitorTable({ rows, onOpen, empty }: { rows: any[]; onOpen: (id: strin
               <td className="py-2 pr-3">{v.device} · {v.browser}</td>
               <td className="py-2 pr-3">{v.pageviews}</td>
               <td className="py-2 pr-3 whitespace-nowrap">{ago(v.last_seen)}</td>
-              <td className="py-2"><button type="button" className="font-bold text-plum" onClick={() => onOpen(v.id)}>Journey</button></td>
+              <td className="py-2"><button type="button" className="font-medium text-accent-dark" onClick={() => onOpen(v.id)}>Journey</button></td>
             </tr>
           ))}
         </tbody>
@@ -140,7 +140,7 @@ function Journey({ id, onClose }: { id: string; onClose: () => void }) {
       {data && (
         <>
           <p className="text-sm text-muted">{place(data.visitor)} · {data.visitor.device} {data.visitor.os} · came from {source(data.visitor)} · first seen {niceDate(data.visitor.first_seen)}</p>
-          <ol className="mt-4 space-y-2 border-l-2 border-sand pl-4 text-sm">
+          <ol className="mt-4 space-y-2 border-l-2 border-mist pl-4 text-sm">
             {data.events.map((e: any, i: number) => (
               <li key={i}><b>{names[e.type] || e.type}</b> {e.type === 'pageview' ? e.path : e.label}<span className="block text-xs text-muted">{new Date(e.created_at).toLocaleString('en-IN')}{e.type !== 'pageview' && e.path ? ` · on ${e.path}` : ''}</span></li>
             ))}

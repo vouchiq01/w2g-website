@@ -43,7 +43,7 @@ export default function Media() {
           <input type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif,image/avif" className="sr-only" onChange={(e) => upload(e.target.files)} />
         </label>
       </Title>
-      {(busy || message) && <p role="status" className={`${panel} mb-4 p-4 text-sm font-bold`}>{busy || message}</p>}
+      {(busy || message) && <p role="status" className={`${panel} mb-4 p-4 text-sm font-medium`}>{busy || message}</p>}
       <State error={error} loading={!data} />
       {data?.length === 0 && <p className="text-muted">No uploads yet. Starting photos are still loaded from work2gather.in. Copy them here before you switch off the old website.</p>}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-6">
@@ -51,9 +51,9 @@ export default function Media() {
           <figure key={m.id} className={`${panel} overflow-hidden`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={m.url} alt={m.filename} className="aspect-square w-full object-cover" loading="lazy" />
-            <figcaption className="flex justify-between gap-2 p-2 text-xs font-bold">
-              <button type="button" className="text-plum" onClick={() => navigator.clipboard.writeText(m.url).then(() => setMessage('Address copied.'))}>Copy link</button>
-              <button type="button" className="text-coral" onClick={() => { if (confirm('Delete this photo? Pages using it will lose the image.')) run('Deleting…', async () => { await admin.del(`/media/${m.id}`); return 'Deleted.'; }); }}>Delete</button>
+            <figcaption className="flex justify-between gap-2 p-2 text-xs font-medium">
+              <button type="button" className="text-accent-dark" onClick={() => navigator.clipboard.writeText(m.url).then(() => setMessage('Address copied.'))}>Copy link</button>
+              <button type="button" className="text-rose-600" onClick={() => { if (confirm('Delete this photo? Pages using it will lose the image.')) run('Deleting…', async () => { await admin.del(`/media/${m.id}`); return 'Deleted.'; }); }}>Delete</button>
             </figcaption>
           </figure>
         ))}

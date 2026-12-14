@@ -16,13 +16,13 @@ export function Title({ title, sub, children }: { title: string; sub?: string; c
 }
 
 export function State({ error, loading }: { error?: string; loading?: boolean }) {
-  if (error) return <p role="alert" className="mb-4 rounded-xl bg-coral/10 p-4 text-sm font-bold text-coral-dark">{error}</p>;
+  if (error) return <p role="alert" className="mb-4 rounded-xl bg-accent/40 p-4 text-sm font-medium text-rose-700">{error}</p>;
   if (loading) return <p className="p-4 text-sm text-muted">Loading…</p>;
   return null;
 }
 
 export const btn = 'btn !px-4 !py-2 !text-[13px]';
-export const panel = 'rounded-2xl border border-ink/8 bg-white';
+export const panel = 'rounded-xl border border-ink/8 bg-white';
 
 export function Badge({ value }: { value: string }) {
   const tone: Record<string, string> = {
@@ -30,7 +30,7 @@ export function Badge({ value }: { value: string }) {
     pending: 'bg-amber-100 text-amber-800', new: 'bg-amber-100 text-amber-800', draft: 'bg-amber-100 text-amber-800',
     cancelled: 'bg-rose-100 text-rose-800', no_show: 'bg-rose-100 text-rose-800',
   };
-  return <span className={`inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold capitalize ${tone[value] || 'bg-sand text-ink'}`}>{value.replace('_', ' ')}</span>;
+  return <span className={`inline-block whitespace-nowrap rounded-xl px-2.5 py-0.5 text-xs font-medium capitalize ${tone[value] || 'bg-mist text-ink'}`}>{value.replace('_', ' ')}</span>;
 }
 
 export function Modal({ title, onClose, children, wide = false }: { title: string; onClose: () => void; children: React.ReactNode; wide?: boolean }) {
@@ -38,9 +38,9 @@ export function Modal({ title, onClose, children, wide = false }: { title: strin
   useEffect(() => { ref.current?.showModal(); }, []);
   return (
     <dialog ref={ref} onClose={(e) => { if (e.target === ref.current) onClose(); }}
-      className={`m-auto max-h-[92dvh] w-[min(${wide ? '900px' : '640px'},96vw)] rounded-3xl bg-cream p-0 backdrop:bg-ink/60`}
+      className={`m-auto max-h-[92dvh] w-[min(${wide ? '900px' : '640px'},96vw)] rounded-xl bg-paper p-0 backdrop:bg-ink/60`}
       style={{ width: `min(${wide ? 900 : 640}px, 96vw)` }}>
-      <div className="sticky top-0 z-10 flex items-center justify-between border-b border-ink/10 bg-cream px-6 py-4">
+      <div className="sticky top-0 z-10 flex items-center justify-between border-b border-ink/10 bg-paper px-6 py-4">
         <h2 className="text-lg font-semibold">{title}</h2>
         <button type="button" onClick={onClose} aria-label="Close" className="rounded-full p-1.5 hover:bg-ink/5"><X className="size-5" /></button>
       </div>
@@ -73,7 +73,7 @@ export function ImageField({ value, onChange }: { value: string; onChange: (url:
   return (
     <div>
       <div className="flex gap-3">
-        <div className="size-20 shrink-0 overflow-hidden rounded-xl border border-ink/10 bg-sand">
+        <div className="size-20 shrink-0 overflow-hidden rounded-xl border border-ink/10 bg-mist">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {value && <img src={value} alt="" className="size-full object-cover" />}
         </div>
@@ -89,7 +89,7 @@ export function ImageField({ value, onChange }: { value: string; onChange: (url:
           </div>
         </div>
       </div>
-      {error && <p className="mt-2 text-xs font-bold text-coral">{error}</p>}
+      {error && <p className="mt-2 text-xs font-medium text-rose-600">{error}</p>}
       {library && (
         <div className="mt-3 grid max-h-48 grid-cols-5 gap-2 overflow-y-auto">
           {library.length === 0 && <p className="col-span-5 text-sm text-muted">Nothing uploaded yet.</p>}

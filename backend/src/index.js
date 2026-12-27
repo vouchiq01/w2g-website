@@ -1,12 +1,14 @@
 import { config } from './config.js';
 import { initDb, query } from './db.js';
 import { seedIfEmpty, ensureAdmin } from './seed.js';
+import { migrate } from './migrate.js';
 import { ensureBucket } from './storage.js';
 import { runAutoBlog } from './blog.js';
 import { createApp } from './app.js';
 
 await initDb();
 if (await seedIfEmpty()) console.log('Database filled with starting content.');
+for (const file of await migrate()) console.log(`Applied ${file}`);
 await ensureAdmin();
 await ensureBucket().catch((err) => console.warn('Storage check failed:', err.message));
 

@@ -269,6 +269,11 @@ create table if not exists events (
 create index if not exists events_time on events (created_at desc);
 create index if not exists events_visitor on events (visitor_id, created_at desc);
 
+create table if not exists migrations (
+  id text primary key,
+  applied_at timestamptz not null default now()
+);
+
 -- Supabase exposes the public schema through its REST API. Row level security with
 -- no policies blocks that route; this server connects as the table owner and is unaffected.
 alter table settings enable row level security;
@@ -291,3 +296,4 @@ alter table admins enable row level security;
 alter table media enable row level security;
 alter table visitors enable row level security;
 alter table events enable row level security;
+alter table migrations enable row level security;

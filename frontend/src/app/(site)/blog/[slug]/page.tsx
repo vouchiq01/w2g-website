@@ -30,14 +30,14 @@ export default async function PostPage({ params }: Props) {
       }} />
       <article className="wrap !max-w-3xl py-12 sm:py-16">
         <Link href="/blog" className="text-sm font-medium text-accent-dark">← All articles</Link>
-        <h1 className="mt-5 text-4xl font-semibold leading-tight sm:text-6xl">{post.title}</h1>
+        <h1 className="mt-5 text-4xl font-extrabold leading-tight sm:text-6xl">{post.title}</h1>
         <p className="mt-4 text-sm text-muted">{niceDate(post.published_at)} · Work2Gather</p>
-        {post.cover_url && <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-xl"><Photo src={post.cover_url} alt="" priority sizes="(max-width: 800px) 100vw, 768px" /></div>}
+        {post.cover_url && <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-lg"><Photo src={post.cover_url} alt="" priority sizes="(max-width: 800px) 100vw, 768px" /></div>}
         <div className="mt-8"><Markdown text={post.content} /></div>
       </article>
       {more.length > 0 && (
         <section className="wrap !max-w-3xl pb-16">
-          <h2 className="text-2xl font-semibold">Read next</h2>
+          <h2 className="text-2xl font-extrabold">Read next</h2>
           <ul className="mt-4 divide-y divide-ink/10">{more.map((p) => <li key={p.slug}><Link href={`/blog/${p.slug}`} className="block py-4 font-medium hover:text-accent-dark">{p.title}</Link></li>)}</ul>
         </section>
       )}

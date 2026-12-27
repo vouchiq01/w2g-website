@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getSite } from '@/lib/api';
 import { pageMeta } from '@/lib/seo';
@@ -24,10 +25,19 @@ export async function generateMetadata(props: Props) {
 
 export default async function LegalPage(props: Props) {
   const page = await find(props);
+  const others = (await getSite()).pages.filter((p) => p.type === 'legal' && p.slug !== page.slug);
   return (
     <>
       <PageHero title={page.headline || page.title} lead={page.summary} />
-      <section className="wrap section !max-w-3xl"><Markdown text={page.body} /></section>
+      <section className="wrap section !max-w-3xl">
+        <Markdown text={page.body} />
+        <div className="mt-14 border-t border-hairline pt-8">
+          <p className="text-sm font-semibold">More policies</p>
+          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {others.map((o) => <li key={o.slug}><Link href={`/${o.slug}`} className="text-accent-dark underline underline-offset-4">{o.title}</Link></li>)}
+          </ul>
+        </div>
+      </section>
     </>
   );
 }

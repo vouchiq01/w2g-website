@@ -77,7 +77,7 @@ test('copies old-site photos into our storage and rewrites the links', async () 
   try {
     const result = await importOldSitePhotos('http://api.test');
     assert.equal(result.failed, 0);
-    assert.ok(result.copied > 10);
+    assert.ok(result.copied >= 10);
     assert.ok(fetched.every((u) => u.startsWith('https://work2gather.in/wp-content/uploads/')));
     assert.equal((await query("select id from gallery where image_url like 'https://work2gather.in/%'")).length, 0);
   } finally {

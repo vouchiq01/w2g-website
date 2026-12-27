@@ -39,7 +39,7 @@ export default async function Solution(props: Props) {
       <section className="wrap section grid gap-12 lg:grid-cols-[1fr_320px]">
         <Markdown text={page.body} />
         <aside className="card h-fit p-6">
-          <p className="font-display text-xl font-semibold">Available at</p>
+          <p className="text-xl font-extrabold">Available at</p>
           <ul className="mt-4 space-y-3 text-sm">
             {locations.map((l) => <li key={l.id}><Link href={`/locations/${l.slug}`} className="font-medium hover:text-accent-dark">{l.name}</Link><span className="block text-muted">{l.area}</span></li>)}
           </ul>

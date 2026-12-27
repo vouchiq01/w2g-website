@@ -1,63 +1,66 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0f172a;
-  --color-paper: #eef2f7;
-  --color-mist: #e2e8f0;
-  --color-line: #dbe2ec;
-  --color-muted: #586275;
-  --color-accent: #14b8a6;
-  --color-accent-dark: #0f766e;
-  --color-gold: #8a5a0a;
-  --color-gold-soft: #fdeecb;
-  --color-platinum: #3b4656;
-  --color-platinum-soft: #e2e7ee;
+  --color-ink: #1b1b1b;
+  --color-paper: #ffffff;
+  --color-soft: #f2f2f2;
+  --color-panel: #e6e6e6;
+  --color-navy: #152c70;
+  --color-accent: #2f5fe0;
+  --color-accent-dark: #1f47b8;
+  --color-lite: #bccdff;
+  --color-tint: rgba(47, 95, 224, 0.13);
+  --color-deal: #ffc933;
+  --color-deal-dark: #ffd75e;
+  --color-mist: #eeeeee;
+  --color-line: #e2e2e2;
+  --color-hairline: #cfcfcf;
+  --color-muted: #55585f;
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-heading), var(--font-body), ui-sans-serif, sans-serif;
+  --font-display: var(--font-body), ui-sans-serif, system-ui, sans-serif;
 }
 
 html { scroll-behavior: smooth; }
-body { background: var(--color-paper); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
-/* Soft colour washes behind the page give the glass something to blur. */
-body::before {
-  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(60rem 40rem at 8% -8%, rgba(20, 184, 166, 0.18), transparent 60%),
-    radial-gradient(50rem 36rem at 100% 12%, rgba(99, 102, 241, 0.14), transparent 60%),
-    radial-gradient(50rem 40rem at 45% 112%, rgba(56, 189, 248, 0.16), transparent 60%);
-}
-h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; }
+html, body { overflow-x: clip; }
+body { position: relative; background: var(--color-paper); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+/* In the base layer, so a heading can still be set light with a utility class. */
+@layer base { h1, h2, h3 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.015em; text-wrap: balance; } }
 :focus-visible { outline: 2px solid var(--color-accent-dark); outline-offset: 2px; }
-::selection { background: rgba(20, 184, 166, 0.3); }
+::selection { background: rgba(47, 95, 224, 0.25); }
 
-@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50; }
-@utility btn-primary { @apply btn bg-ink text-white shadow-lg shadow-slate-900/10 hover:bg-slate-700; }
-@utility btn-dark { @apply btn bg-ink text-white shadow-lg shadow-slate-900/10 hover:bg-slate-700; }
-@utility btn-white { @apply btn bg-white text-ink shadow-lg shadow-slate-900/10 hover:bg-slate-100; }
-@utility btn-ghost { @apply btn border border-ink/10 bg-white/60 text-ink backdrop-blur hover:bg-white; }
-@utility btn-light { @apply btn border border-white/40 bg-white/10 text-white backdrop-blur hover:bg-white/25; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-accent text-white hover:bg-accent-dark; }
+@utility btn-dark { @apply btn bg-navy text-white hover:bg-accent-dark; }
+@utility btn-white { @apply btn bg-white text-ink hover:bg-slate-100; }
+@utility btn-ghost { @apply btn border border-hairline bg-white text-ink hover:border-accent hover:text-accent; }
+@utility btn-light { @apply btn border border-white/50 bg-white/10 text-white hover:bg-white/25; }
+@utility btn-deal { @apply btn bg-deal text-ink hover:bg-deal-dark; }
 
 @layer components {
-  .wrap { @apply mx-auto w-full max-w-7xl px-4 sm:px-6; }
+  .wrap { @apply mx-auto w-full max-w-[1270px] px-4 sm:px-6; }
   .section { @apply py-16 sm:py-24; }
-  .eyebrow { @apply inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/60 px-3 py-1 text-xs font-semibold text-accent-dark backdrop-blur; }
-  .h2 { @apply mt-4 text-3xl font-semibold leading-[1.1] sm:text-5xl; }
-  .lead { @apply mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg; }
-  .card { @apply rounded-3xl border border-white/80 bg-white/65 shadow-[0_10px_40px_-18px_rgba(15,23,42,0.18)] backdrop-blur-xl; }
-  .lift { @apply transition duration-300 hover:-translate-y-1 hover:bg-white/85 hover:shadow-[0_24px_50px_-24px_rgba(15,23,42,0.3)]; }
-  .glass-dark { @apply border border-white/20 bg-slate-950/40 text-white shadow-2xl backdrop-blur-2xl; }
-  .field { @apply w-full rounded-xl border border-line bg-white/80 px-3.5 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-accent-dark focus:bg-white; }
-  .label { @apply mb-1.5 block text-xs font-semibold text-muted; }
+  .eyebrow { @apply text-lg font-bold text-accent; }
+  .h2 { @apply mt-3 text-3xl font-light leading-[1.1] sm:text-5xl; }
+  .lead { @apply mt-4 max-w-xl text-lg leading-relaxed text-muted; }
+  .card { @apply rounded-lg border border-line bg-white; }
+  /* On the public site, boxes are soft grey panels and the fields inside them are white. */
+  .site .card { @apply border-transparent bg-soft; }
+  .lift { @apply transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy/10; }
+  .field { @apply w-full rounded-lg border border-hairline bg-white px-3.5 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-accent; }
+  .label { @apply mb-1.5 block text-xs font-bold text-muted; }
 }
 
 .prose-w2g { @apply text-[1.05rem] leading-8 text-ink/80; }
-.prose-w2g h2 { @apply mt-12 mb-3 text-3xl font-semibold text-ink; }
+.prose-w2g h2 { @apply mt-12 mb-3 text-3xl font-extrabold text-ink; }
 .prose-w2g h3 { @apply mt-8 mb-2 text-2xl font-semibold text-ink; }
 .prose-w2g p { @apply my-4; }
 .prose-w2g ul { @apply my-4 list-disc pl-6 marker:text-accent-dark; }
 .prose-w2g ol { @apply my-4 list-decimal pl-6; }
 .prose-w2g li { @apply my-1.5; }
 .prose-w2g a { @apply text-accent-dark underline underline-offset-4; }
+.prose-w2g table { @apply my-6 w-full border-collapse text-left text-sm; }
+.prose-w2g th { @apply border-b-2 border-ink/20 py-2 pr-4 font-semibold text-ink; }
+.prose-w2g td { @apply border-b border-ink/10 py-3 pr-4 align-top; }
 .prose-w2g blockquote { @apply border-l-2 border-accent pl-5 italic; }
 
 .marquee { display: flex; width: max-content; animation: marquee 45s linear infinite; }
@@ -70,16 +73,12 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
   html { scroll-behavior: auto; }
 }
 
-/* ---------- Offers and deals: warm colours that draw the eye ---------- */
-@utility btn-deal { @apply btn shadow-lg shadow-orange-500/30 hover:brightness-105; background-image: linear-gradient(110deg, #fde047, #fbbf24 45%, #fb923c); color: #1c1304; }
-.deal-bar { background-image: linear-gradient(90deg, #c2410c, #dc2626, #c2410c); background-size: 200% 100%; animation: slide 7s linear infinite; }
-.deal-chip { background-image: linear-gradient(110deg, #fde047, #fbbf24 55%, #fb923c); color: #1c1304; }
-.deal-card { background-image: linear-gradient(135deg, #fff7d6 0%, #ffe3b0 45%, #ffc9a3 100%); }
+/* ---------- Offers ---------- */
+.deal-chip { background: var(--color-deal); color: var(--color-ink); }
 .pulse-dot { position: relative; display: inline-block; width: .5rem; height: .5rem; border-radius: 999px; background: currentColor; }
 .pulse-dot::after { content: ''; position: absolute; inset: 0; border-radius: 999px; background: currentColor; animation: ping 1.6s cubic-bezier(0, 0, .2, 1) infinite; }
 
 /* ---------- Motion ---------- */
-@keyframes slide { to { background-position: -200% 0; } }
 @keyframes ping { 75%, 100% { transform: scale(2.6); opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 @keyframes pop { from { opacity: 0; transform: translateY(26px) scale(.96); } to { opacity: 1; transform: none; } }
@@ -93,12 +92,11 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .grow { transform-origin: left; animation: grow 1s cubic-bezier(.2, .7, .2, 1) both; }
 .float { animation: float 9s ease-in-out infinite; }
 .wiggle { animation: wiggle 5s ease-in-out infinite; }
-body::before { animation: drift 22s ease-in-out infinite; }
 main { animation: rise .5s ease-out both; }
 
 /* Scroll reveal: classes are added by ScrollFx, so nothing is hidden without JavaScript. */
-.reveal { opacity: 0; transform: translateY(26px) scale(.985); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0ms); }
-.reveal.in { opacity: 1; transform: none; }
+.reveal { opacity: 0; filter: blur(8px); transform: translateY(24px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), filter .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0ms); }
+.reveal.in { opacity: 1; filter: none; transform: none; }
 
 /* A soft light sweep across buttons on hover. */
 .btn-primary, .btn-white, .btn-deal, .btn-ghost, .btn-light { position: relative; overflow: hidden; isolation: isolate; }
@@ -106,10 +104,20 @@ main { animation: rise .5s ease-out both; }
 .btn-primary:hover::after, .btn-white:hover::after, .btn-deal:hover::after { transform: translateX(130%); }
 
 .marquee:hover { animation-play-state: paused; }
-.scroll-bar { position: fixed; inset: 0 0 auto 0; z-index: 60; height: 3px; transform-origin: left; transform: scaleX(0); background-image: linear-gradient(90deg, #14b8a6, #fbbf24, #f97316); pointer-events: none; }
+.scroll-bar { position: fixed; inset: 0 0 auto 0; z-index: 60; height: 3px; transform-origin: left; transform: scaleX(0); background-image: linear-gradient(90deg, #2f5fe0, #bccdff); pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal { opacity: 1; filter: none; transform: none; transition: none; }
   .btn-primary::after, .btn-white::after, .btn-deal::after { display: none; }
 }
+
+/* ---------- Hero, arcs and carousels ---------- */
+.v-slide { opacity: 0; transform: scale(1.08); transition: opacity 1.2s ease, transform 7s ease-out; }
+.v-slide.on { opacity: 1; transform: none; }
+/* Large see-through arcs, echoing the two circles in the W2G logo. */
+.v-arc { position: absolute; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.05); pointer-events: none; }
+.v-deep { background: radial-gradient(120% 90% at 50% 0%, #3058cc 0%, #1c388f 45%, #0c1844 100%); }
+.v-fill { transform-origin: left; animation: v-fill 7s linear forwards; }
+@keyframes v-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .v-slide { transition: none; transform: none; } }

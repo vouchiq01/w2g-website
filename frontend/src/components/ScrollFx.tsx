@@ -35,10 +35,9 @@ export function ScrollFx() {
     pending.forEach((el) => el.classList.add('reveal'));
     const all = [...pending];
     const timers: number[] = [];
-    let frame = 0;
     // Reveal everything that is on screen or already scrolled past, so fast scrolling never leaves gaps.
     const check = () => {
-      frame = 0;
+      if (!pending.length) return;
       pending = pending.filter((el) => {
         if (el.getBoundingClientRect().top > innerHeight * 0.9) return true;
         el.classList.add('in');
@@ -47,13 +46,13 @@ export function ScrollFx() {
         return false;
       });
     };
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(check); };
-    addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', onScroll);
+    addEventListener('scroll', check, { passive: true });
+    addEventListener('resize', check);
+    document.addEventListener('visibilitychange', check);
     const first = window.setTimeout(check, 60);
     return () => {
-      removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll);
-      cancelAnimationFrame(frame); clearTimeout(first); timers.forEach(clearTimeout);
+      removeEventListener('scroll', check); removeEventListener('resize', check); document.removeEventListener('visibilitychange', check);
+      clearTimeout(first); timers.forEach(clearTimeout);
       all.forEach((el) => el.classList.remove('reveal', 'in'));
     };
   }, [pathname]);

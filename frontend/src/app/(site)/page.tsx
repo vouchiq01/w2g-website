@@ -1,24 +1,92 @@
 import Link from 'next/link';
-import { Star, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { getSite, getPosts } from '@/lib/api';
 import { pageMeta } from '@/lib/seo';
 import { SITE_URL } from '@/lib/config';
-import { rupees, niceDate } from '@/lib/format';
-import { BrandChip, CtaBand, Faq, Heading, Icon, JsonLd, Photo } from '@/components/ui';
+import { mapLink, niceDate, rupees } from '@/lib/format';
+import { BrandChip, CtaBand, Faq, JsonLd, More, Photo, Tri } from '@/components/ui';
 import { HeroBooking } from '@/components/HeroBooking';
 import { ReserveHere } from '@/components/ReserveHere';
+import { HeroPhotos, Quotes, Showcase, Stories, Tabs, type Story, type Tab } from '@/components/carousels';
 
 export async function generateMetadata() {
   const { site } = await getSite();
   return { ...pageMeta({ title: site.seo_title, description: site.seo_description, path: '/' }), keywords: site.seo_keywords };
 }
 
+// One line under each photo in the gallery strip, by the photo's category in admin.
+const ABOUT_ROOM: Record<string, string> = {
+  interiors: 'The first thing you and your visitors see when you walk in.',
+  meeting: 'For the discussions that need a door, a screen and a whiteboard.',
+  cabins: 'Privacy for your team, with daylight still coming through.',
+  workspace: 'Desks with room to spread out, and a good buzz around you.',
+};
+
+function Head({ eyebrow, light, bold, lead }: { eyebrow: string; light: string; bold: string; lead?: string }) {
+  return (
+    <div className="mx-auto max-w-4xl text-center">
+      <p className="eyebrow">{eyebrow}</p>
+      <h2 className="mt-4 text-4xl font-light leading-[1.1] sm:text-[3.4rem]">{light} <span className="font-extrabold">{bold}</span></h2>
+      {lead && <p className="mt-6 text-lg leading-relaxed">{lead}</p>}
+    </div>
+  );
+}
+
+function Tile({ href, title, image, className = '' }: { href: string; title: string; image: string; className?: string }) {
+  return (
+    <Link href={href} className={`group relative block overflow-hidden rounded-lg text-white ${className}`}>
+      <Photo src={image} alt="" sizes="(max-width: 768px) 100vw, 33vw" className="transition duration-700 group-hover:scale-105" />
+      <span aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/10 to-transparent" />
+      <span className="relative flex items-start justify-between gap-3 p-8">
+        <span className="text-3xl font-extrabold leading-tight">{title}</span>
+        <ArrowRight className="mt-1 size-7 shrink-0 -translate-x-2 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" aria-hidden />
+      </span>
+    </Link>
+  );
+}
+
 export default async function Home() {
   const [data, posts] = await Promise.all([getSite(), getPosts()]);
-  const { site, brands, locations, plans, offers, pages, amenities, gallery, testimonials, clients, faqs } = data;
+  const { site, offers, brands, locations, plans, pages, gallery, testimonials, clients, faqs } = data;
   const dayPass = plans.find((p) => p.kind === 'day_pass');
-  const offer = offers.find((o) => o.kind !== 'day_pass');
+  const price = dayPass ? rupees(dayPass.price) : '';
+  const was = dayPass?.original_price && dayPass.original_price > dayPass.price ? rupees(dayPass.original_price) : '';
+  const offer = offers.find((o) => o.kind === 'day_pass') || offers[0];
   const solutions = pages.filter((p) => p.type === 'solution');
+  const solution = (match: string) => solutions.find((p) => p.slug.includes(match));
+  const link = (match: string) => (solution(match) ? `/solutions/${solution(match)!.slug}` : '/pricing');
+  const photo = (match: string, fallback: string) => solution(match)?.image_url || fallback;
+  const brand = (name: string) => brands.find((b) => b.slug.includes(name));
+  const platinum = brand('platinum');
+  const gold = brand('gold');
+
+  // The first screen changes between the main photo, a desk photo and a meeting room photo.
+  const heroPhotos = [
+    { src: site.hero_image_url, alt: 'Inside Work2Gather' },
+    ...['workspace', 'meeting'].flatMap((category) => {
+      const g = gallery.find((x) => x.category === category);
+      return g ? [{ src: g.image_url, alt: g.caption }] : [];
+    }),
+  ].filter((p, i, all) => p.src && all.findIndex((x) => x.src === p.src) === i);
+
+  const stories: Story[] = [
+    ...(dayPass ? [{ tag: 'Offer', title: `A full working day for ${price}`, text: `Any open desk, fast Wi-Fi, power backup, tea and coffee. Reserve online in under a minute and pay at the centre.${was ? ` Usually ${was}.` : ''}`, image: offer?.image_url || photo('day', ''), href: '/offers' }] : []),
+    ...[platinum, gold].flatMap((b) => (b ? [{ tag: b.name, title: b.tagline, text: b.description, image: b.image_url, href: `/brands/${b.slug}` }] : [])),
+    ...(solution('meeting') ? [{ tag: 'Meeting rooms', title: 'Meet clients somewhere that looks the part', text: 'A conference room with a screen and whiteboard, ready by the hour for reviews, interviews and pitches.', image: photo('meeting', ''), href: link('meeting') }] : []),
+  ];
+
+  const tabs: Tab[] = [
+    { label: 'Freelancers', title: 'A real desk, without a membership', text: `Buy a ${price} pass on the days you want to get out of the house, and keep the rest of your week free.`, image: photo('day', site.hero_image_url), href: link('day') },
+    { label: 'Remote workers', title: 'An office close to home', text: 'Take a dedicated desk month to month, with your own chair and a locker, and skip the long commute.', image: photo('cowork', site.hero_image_url), href: link('cowork') },
+    { label: 'Startups', title: 'A private cabin for your team', text: 'Glass cabins with internet, power backup and housekeeping already running. Move in and get to work.', image: photo('managed', site.hero_image_url), href: link('cabin') },
+    { label: 'Client meetings', title: 'A room that helps you make the case', text: 'Book the conference room by the hour, with a screen and whiteboard, and welcome guests at a proper reception.', image: photo('meeting', site.hero_image_url), href: link('meeting') },
+  ];
+
+  const rooms = gallery.slice(0, 6).map((g) => ({ image: g.image_url, title: g.caption || 'Work2Gather', text: ABOUT_ROOM[g.category] || '' }));
+  const tile = (i: number, className: string) => {
+    const s = solutions[i];
+    return s ? <Tile key={s.slug} href={`/solutions/${s.slug}`} title={s.title} image={s.image_url} className={className} /> : null;
+  };
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -37,198 +105,157 @@ export default async function Home() {
     <>
       <JsonLd data={jsonLd} />
 
-      {/* First screen: headline over the photo, with a working day pass booking in frosted glass. */}
-      <section className="px-3 pt-3">
-        <div className="relative isolate mx-auto max-w-[96rem] overflow-hidden rounded-[2rem] bg-slate-900 text-white">
-          <Photo src={site.hero_image_url} alt="Inside a Work2Gather centre" priority sizes="100vw" className="-z-20" />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950/80 via-slate-950/45 to-slate-950/10" />
-          <div aria-hidden className="float absolute -left-20 bottom-0 -z-10 size-72 rounded-full bg-teal-400/25 blur-3xl" />
-          <div className="grid gap-6 px-4 py-7 sm:px-10 sm:py-12 lg:min-h-[calc(100dvh-9rem)] lg:grid-cols-[1fr_27rem] lg:items-center lg:gap-10 xl:grid-cols-[1fr_29rem]">
-            <div>
-              <p className="eyebrow rise !border-white/25 !bg-white/15 !text-white">{site.hero_eyebrow}</p>
-              <h1 style={{ '--d': '120ms' } as React.CSSProperties} className="rise mt-4 max-w-2xl text-4xl font-semibold leading-[1.05] sm:text-6xl xl:text-[4.25rem]">{site.hero_title}</h1>
-              <p style={{ '--d': '240ms' } as React.CSSProperties} className="rise mt-5 max-w-lg text-base leading-relaxed text-white/80 max-sm:hidden sm:text-lg">{site.hero_subtitle}</p>
-              <div style={{ '--d': '360ms' } as React.CSSProperties} className="rise mt-4 flex flex-wrap items-center gap-2 sm:mt-6">
-                {site.rating && (
-                  <a href={site.reviews_url} target="_blank" rel="noopener noreferrer" className="glass-dark flex items-center gap-2 rounded-full px-4 py-2 text-sm">
-                    <Star className="size-4 fill-amber-300 text-amber-300" aria-hidden />
-                    <span><b className="font-semibold">{site.rating}</b> on Google · {site.review_count} reviews</span>
-                  </a>
-                )}
-                <span className="glass-dark rounded-full px-4 py-2 text-sm max-sm:hidden">{site.hours_label}</span>
-              </div>
+      {/* First screen: the space, one line, and the booking card. */}
+      <section className="relative flex min-h-[calc(100svh-2.75rem)] flex-col pt-24">
+        <div className="absolute inset-x-0 bottom-16 top-0 overflow-hidden bg-navy">
+          <HeroPhotos photos={heroPhotos} />
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/10" />
+          <div aria-hidden className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/60 to-transparent" />
+          <div aria-hidden className="v-arc left-[30%] top-[14%] size-[95rem]" />
+          <div aria-hidden className="v-arc left-[42%] top-[30%] size-[75rem]" />
+        </div>
+
+        <div className="relative mx-auto flex w-full max-w-[1430px] flex-1 flex-col justify-center px-4 py-6 text-white sm:px-12">
+          <h1 className="rise text-[clamp(2.7rem,min(6.2vw,10.5vh),5.5rem)] leading-[1.02]">
+            <span className="block font-light">{site.hero_title}</span>
+            <span className="block font-extrabold">{site.name}.</span>
+          </h1>
+          <p style={{ animationDelay: '150ms' }} className="rise mt-4 max-w-3xl text-lg leading-relaxed sm:text-xl">
+            Coworking in {site.hero_eyebrow}. {dayPass && <b>Your desk for the day is {price}{was && <> <s className="font-normal text-white/60">{was}</s></>}.</b>}
+          </p>
+        </div>
+
+        <div className="relative mx-auto w-full max-w-[1222px] px-4 pb-4">
+          {dayPass
+            ? <HeroBooking locations={locations} plan={dayPass} whatsapp={site.whatsapp} />
+            : <div id="book" className="rounded-lg bg-panel p-6 text-center"><Link href="/book" className="btn-primary">Book a space</Link></div>}
+        </div>
+      </section>
+
+      {stories.length > 0 && (
+        <section className="mx-auto max-w-[1222px] px-4 pt-20">
+          <div><Stories items={stories} /></div>
+        </section>
+      )}
+
+      {clients.length > 0 && (
+        <section className="pt-24" aria-label="Companies that have worked with us">
+          <Head eyebrow="Our members" light="Built for teams that" bold="show up" />
+          <div className="mt-14 overflow-hidden">
+            <div className="marquee items-center gap-24 pr-24">
+              {[...clients, ...clients].map((c, i) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={`${c.id}-${i}`} src={c.logo_url} alt={i < clients.length ? c.name : ''} loading="lazy" className="h-12 w-auto object-contain grayscale" />
+              ))}
             </div>
-            {dayPass ? <div className="pop" style={{ '--d': '250ms' } as React.CSSProperties}><HeroBooking locations={locations} plan={dayPass} whatsapp={site.whatsapp} /></div> : (
-              <Link href="/book" className="btn-white self-center justify-self-start">Book a space</Link>
-            )}
+          </div>
+        </section>
+      )}
+
+      {/* Three overlapping circles with the numbers that matter. */}
+      <section className="pt-24">
+        <div className="mx-auto flex max-w-[1330px] flex-col items-center px-4 md:flex-row md:justify-center">
+          {[
+            { big: `${price} a day`, small: 'for a desk, Wi-Fi, power backup, tea and coffee.' },
+            { big: `${locations.length} centres`, small: 'a short hop apart in Kasturi Nagar, Bengaluru.' },
+            { big: `${site.rating} on Google`, small: `from ${site.review_count} reviews by people who have worked here.` },
+          ].map((s, i) => (
+            <div key={s.big} className={`flex aspect-square w-full max-w-[20rem] flex-col items-center justify-center rounded-full bg-tint p-10 text-center md:max-w-[29rem] ${i ? '-mt-5 md:-ml-7 md:mt-0' : ''}`}>
+              <p className="text-4xl font-extrabold leading-tight lg:text-[2.75rem]">{s.big}</p>
+              <p className="mt-4 max-w-[18rem] text-lg leading-snug">{s.small}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1430px] px-4 pt-28 sm:px-12">
+        <Head eyebrow="What we offer" light="Everything behind a" bold="good workday" lead="Internet, power, housekeeping, security and coffee are our job. Take a seat for a day, a desk for a month, or a cabin for your whole team." />
+        <div className="mt-10 text-center"><More href="/pricing">See plans</More></div>
+        <div className="mt-20 grid gap-6 md:grid-cols-3 md:gap-8">
+          <div className="flex flex-col gap-6 md:gap-8">
+            {tile(0, 'h-[21rem]')}
+            {testimonials.length > 0 && <div className="flex-1"><Quotes items={testimonials.slice(0, 4)} /></div>}
+          </div>
+          <div className="flex flex-col gap-6 md:gap-8">
+            {tile(2, 'min-h-[29rem] flex-1')}
+            {tile(1, 'min-h-[29rem] flex-1')}
+          </div>
+          <div className="flex flex-col gap-6 md:gap-8">
+            {tile(3, 'h-[29rem]')}
+            {tile(4, 'h-[21rem]')}
+            <Link href="/pricing" className="group flex min-h-56 flex-1 flex-col justify-between rounded-lg bg-accent p-9 text-white">
+              <ArrowRight className="size-14 self-end transition group-hover:translate-x-2" aria-hidden />
+              <span className="text-2xl font-extrabold">See all workspaces</span>
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="wrap section">
-        <div className="grid gap-5 md:grid-cols-2">
-          {brands.map((brand) => {
-            const from = plans.filter((p) => p.brand_id === brand.id && p.billing_unit === 'month').sort((a, b) => a.price - b.price)[0];
+      <section className="mx-auto max-w-[1430px] px-4 pt-28 sm:px-12">
+        <h2 className="mb-14 text-center text-3xl sm:text-4xl">What can Work2Gather do for you?</h2>
+        <div><Tabs items={tabs} /></div>
+      </section>
+
+      {rooms.length > 0 && (
+        <section className="v-deep relative mt-28 overflow-hidden px-4 py-24 text-white">
+          <div aria-hidden className="v-arc left-[-12%] top-24 size-[90rem]" />
+          <div aria-hidden className="v-arc -right-[8%] -top-40 size-[80rem]" />
+          <div className="relative mb-14 text-center">
+            <p className="text-lg font-bold text-lite">Look inside</p>
+            <h2 className="mt-4 text-4xl font-light sm:text-[3.4rem]">Real rooms, <span className="font-extrabold">real photos</span></h2>
+          </div>
+          <div className="relative"><Showcase items={rooms} /></div>
+        </section>
+      )}
+
+      <section className="mx-auto max-w-[1222px] px-4 pt-28">
+        <Head eyebrow="Find us" light="Two centres," bold="one neighbourhood" />
+        <div className="mt-14 grid gap-8 md:grid-cols-2">
+          {locations.map((l) => {
+            const b = brands.find((x) => x.id === l.brand_id);
             return (
-              <Link key={brand.id} href={`/brands/${brand.slug}`} className="group relative isolate flex min-h-[30rem] flex-col justify-end overflow-hidden rounded-[2rem] p-3 text-white">
-                <Photo src={brand.image_url} alt={`${brand.name} workspace`} sizes="(max-width: 768px) 100vw, 50vw" className="-z-10 transition duration-700 group-hover:scale-105" />
-                <span className="absolute left-5 top-5"><BrandChip brand={brand} /></span>
-                <span className="glass-dark block rounded-3xl p-6">
-                  <span className="block font-display text-2xl font-semibold leading-tight sm:text-3xl">{brand.tagline}</span>
-                  <span className="mt-2 block max-w-md text-sm leading-relaxed text-white/75">{brand.description}</span>
-                  <span className="mt-4 flex flex-wrap gap-2">
-                    {brand.features.map((f) => <span key={f} className="rounded-full bg-white/15 px-3 py-1 text-xs font-medium">{f}</span>)}
-                  </span>
-                  <span className="mt-5 flex items-center justify-between border-t border-white/15 pt-4 text-sm">
-                    {from ? <span className="text-white/70">Monthly from <b className="font-display text-xl font-semibold text-white">{rupees(from.price)}</b></span> : <span />}
-                    <span className="grid size-10 place-items-center rounded-full bg-white text-ink transition duration-300 group-hover:rotate-45 group-hover:bg-amber-300"><ArrowUpRight className="size-5 -rotate-45 transition duration-300 group-hover:rotate-0" aria-hidden /></span>
-                  </span>
-                </span>
-              </Link>
+              <article key={l.id} className="overflow-hidden rounded-lg bg-panel">
+                <Link href={`/locations/${l.slug}`} className="relative block aspect-[16/10]">
+                  <Photo src={l.image_url} alt={`Work2Gather ${l.name}`} sizes="(max-width: 768px) 100vw, 600px" />
+                  {b && <span className="absolute left-5 top-5"><BrandChip brand={b} /></span>}
+                </Link>
+                <div className="p-7 sm:p-9">
+                  <h3 className="text-2xl">{l.name}</h3>
+                  <p className="mt-2 leading-relaxed">{l.address} {l.pincode}</p>
+                  <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 font-bold">
+                    {dayPass && <ReserveHere locationId={l.id} name={l.name} />}
+                    <a href={mapLink(l.map_query || l.address)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3">Get directions <Tri className="size-3.5 text-accent" /></a>
+                  </div>
+                </div>
+              </article>
             );
           })}
         </div>
       </section>
 
-      <section className="wrap pb-16 sm:pb-24">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <Heading eyebrow="Solutions" title="Whatever shape your work takes." />
-          <Link href="/pricing" className="btn-ghost">See all prices</Link>
-        </div>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {solutions.map((s) => (
-            <Link key={s.slug} href={`/solutions/${s.slug}`} className="card lift group p-3">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl"><Photo src={s.image_url} alt="" sizes="(max-width: 640px) 100vw, 33vw" className="transition duration-700 group-hover:scale-105" /></div>
-              <div className="flex items-start justify-between gap-3 p-4">
-                <div>
-                  <h3 className="text-xl">{s.title}</h3>
-                  <p className="mt-1 text-sm text-muted">{s.summary}</p>
-                </div>
-                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-white shadow-sm transition group-hover:bg-ink group-hover:text-white"><ArrowUpRight className="size-4" aria-hidden /></span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="wrap pb-16 sm:pb-24">
-        <div className="card p-6 sm:p-10">
-          <div className="grid gap-8 lg:grid-cols-[1fr_2fr] lg:items-center">
-            <Heading eyebrow="Included" title="You bring the laptop." lead="Everything else is ready when you walk in." />
-            <ul className="grid grid-cols-2 gap-3 md:grid-cols-3">
-              {amenities.map((a) => (
-                <li key={a.id} className="group flex items-center gap-3 rounded-2xl border border-white bg-white/70 p-3.5 text-sm font-medium transition duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-lg">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-accent/15 text-accent-dark transition duration-300 group-hover:rotate-6 group-hover:scale-110 group-hover:bg-accent group-hover:text-white"><Icon name={a.icon} className="size-[18px]" /></span>{a.name}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="wrap pb-16 sm:pb-24">
-        <Heading eyebrow="Our centres" title={`${locations.length} addresses in Bengaluru.`} />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {locations.map((l) => (
-            <article key={l.id} className="group relative isolate flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-3xl p-3">
-              <Link href={`/locations/${l.slug}`} aria-label={`${l.name}, ${l.area}`} className="absolute inset-0">
-                <Photo src={l.image_url} alt={`Work2Gather ${l.name}, ${l.area}`} sizes="(max-width: 640px) 100vw, 25vw" className="-z-10 transition duration-700 group-hover:scale-105" />
-              </Link>
-              <span className="pointer-events-none self-start">{(() => { const b = brands.find((x) => x.id === l.brand_id); return b ? <BrandChip brand={b} /> : null; })()}</span>
-              <div className="glass-dark pointer-events-none rounded-2xl p-4">
-                <p className="text-xs text-white/70">{l.area}</p>
-                <h3 className="mt-1 text-lg leading-tight">{l.name}</h3>
-                {dayPass && <p className="mt-3"><ReserveHere locationId={l.id} name={l.name} /></p>}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="wrap pb-16 sm:pb-24">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <Heading eyebrow="Look around" title="Real spaces, real photographs." />
-          <Link href="/gallery" className="btn-ghost">Full gallery</Link>
-        </div>
-        <div className="mt-10 grid auto-rows-[10rem] grid-cols-2 gap-3 md:auto-rows-[15rem] md:grid-cols-4">
-          {gallery.slice(0, 7).map((g, i) => (
-            <div key={g.id} className={`group relative overflow-hidden rounded-3xl ${i === 0 ? 'col-span-2 row-span-2' : i >= 5 ? 'col-span-2' : ''}`}>
-              <Photo src={g.image_url} alt={g.caption || 'Work2Gather workspace'} sizes="(max-width: 768px) 50vw, 33vw" className="transition duration-700 group-hover:scale-110" />
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {testimonials.length > 0 && (
-        <section className="wrap pb-16 sm:pb-24">
-          <Heading eyebrow="Members" title="They get work done here." />
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {testimonials.slice(0, 6).map((t) => (
-              <figure key={t.id} className="card lift flex flex-col justify-between p-7">
-                <div>
-                  <span className="flex gap-0.5 text-amber-400" aria-label={`${t.rating} out of 5 stars`}>{Array.from({ length: Math.min(5, t.rating) }, (_, n) => <Star key={n} className="wiggle size-4 fill-current" style={{ animationDelay: `${n * 140}ms` }} aria-hidden />)}</span>
-                  <blockquote className="mt-4 leading-relaxed text-ink/85">“{t.quote}”</blockquote>
-                </div>
-                <figcaption className="mt-6 text-sm font-semibold">{t.name}<span className="block font-normal text-muted">{t.role}</span></figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {clients.length > 0 && (
-        <section className="wrap pb-16 sm:pb-24" aria-label="Companies that have worked with us">
-          <div className="card overflow-hidden py-7">
-            <p className="mb-5 text-center text-xs font-semibold text-muted">Teams that work with us</p>
-            <div className="marquee items-center gap-16 pr-16">
-              {[...clients, ...clients].map((c, i) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={`${c.id}-${i}`} src={c.logo_url} alt={i < clients.length ? c.name : ''} loading="lazy" className="h-10 w-auto object-contain opacity-80" />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {offer && (
-        <section className="wrap pb-16 sm:pb-24">
-          <div className="deal-card relative grid overflow-hidden rounded-[2rem] border border-white/70 shadow-[0_24px_60px_-28px_rgba(234,88,12,0.55)] md:grid-cols-2">
-            <div aria-hidden className="float absolute -left-16 -top-16 size-64 rounded-full bg-yellow-300/50 blur-3xl" />
-            <div className="relative p-8 sm:p-12">
-              <p className="inline-flex items-center gap-2 rounded-full bg-red-600 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-white shadow-lg shadow-red-600/30"><span className="pulse-dot" />{offer.badge || 'Offer'}</p>
-              <h2 className="h2 !text-slate-900">{offer.title}</h2>
-              <p className="lead !text-slate-700">{offer.subtitle}</p>
-              <Link href="/offers" className="btn-primary mt-8" data-track={`Offer: ${offer.title}`}>See offers <ArrowRight className="size-4" aria-hidden /></Link>
-            </div>
-            <div className="relative min-h-72"><Photo src={offer.image_url} alt="" sizes="(max-width: 768px) 100vw, 50vw" className="transition duration-700 hover:scale-105" /></div>
-          </div>
-        </section>
-      )}
-
-      <section className="wrap grid gap-10 pb-16 sm:pb-24 lg:grid-cols-[1fr_1.6fr]">
-        <Heading eyebrow="FAQ" title="Good questions." lead="Anything else, just call or WhatsApp us." />
-        <Faq items={faqs} />
+      <section className="mx-auto max-w-[900px] px-4 pt-28">
+        <Head eyebrow="Questions" light="Before you" bold="book" />
+        <div className="mt-12"><Faq items={faqs} /></div>
       </section>
 
       {posts.length > 0 && (
-        <section className="wrap pb-16 sm:pb-24">
-          <Heading eyebrow="From the blog" title="Ideas for better workdays." />
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
+        <section className="mx-auto max-w-[1222px] px-4 pt-28">
+          <Head eyebrow="From the blog" light="Ideas for" bold="better workdays" />
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
             {posts.slice(0, 3).map((p) => (
-              <Link key={p.slug} href={`/blog/${p.slug}`} className="card lift group p-3">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl"><Photo src={p.cover_url} alt="" sizes="(max-width: 768px) 100vw, 33vw" className="transition duration-700 group-hover:scale-105" /></div>
-                <div className="p-4">
-                  <p className="text-xs font-medium text-muted">{niceDate(p.published_at)}</p>
-                  <h3 className="mt-2 text-xl leading-snug">{p.title}</h3>
-                  <p className="mt-2 text-sm text-muted">{p.excerpt}</p>
-                </div>
+              <Link key={p.slug} href={`/blog/${p.slug}`} className="group overflow-hidden rounded-lg bg-panel">
+                <span className="relative block aspect-[16/10] overflow-hidden"><Photo src={p.cover_url} alt="" sizes="(max-width: 768px) 100vw, 33vw" className="transition duration-700 group-hover:scale-105" /></span>
+                <span className="block p-6">
+                  <span className="block text-sm text-muted">{niceDate(p.published_at)}</span>
+                  <span className="mt-2 block text-xl font-extrabold leading-snug">{p.title}</span>
+                </span>
               </Link>
             ))}
           </div>
         </section>
       )}
 
-      <CtaBand />
+      <div className="pt-24"><CtaBand /></div>
     </>
   );
 }

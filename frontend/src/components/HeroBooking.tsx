@@ -1,8 +1,8 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import { Minus, Plus, CheckCircle2 } from 'lucide-react';
 import { api, track, visitorId } from '@/lib/client';
+import { AgreeBox } from './AgreeBox';
 import { mapLink, niceDate, rupees, todayIST, waHref } from '@/lib/format';
 import type { Location, Plan } from '@/lib/types';
 
@@ -95,120 +95,87 @@ export function HeroBooking({ locations, plan, whatsapp }: { locations: Location
     }
   }
 
-  const shell = 'glass-dark rounded-[1.75rem]';
+  const shell = 'rounded-lg bg-panel text-ink shadow-2xl shadow-black/20';
 
   if (done) {
     return (
       <div id="book" className={`${shell} flex scroll-mt-24 flex-col justify-center p-7 sm:p-9`} role="status">
-        <CheckCircle2 className="size-10 text-teal-300" aria-hidden />
-        <p className="mt-4 text-sm font-medium text-teal-200">{done.status === 'confirmed' ? 'You are booked' : 'Booking received'}</p>
+        <CheckCircle2 className="size-10 text-emerald-600" aria-hidden />
+        <p className="mt-4 text-sm font-semibold text-emerald-700">{done.status === 'confirmed' ? 'You are booked' : 'Booking received'}</p>
         <p className="mt-1 font-display text-4xl font-semibold tracking-tight">{done.reference}</p>
-        <p className="mt-4 text-white/80">
+        <p className="mt-4 text-muted">
           {done.seats} day pass{done.seats > 1 ? 'es' : ''} at {done.location.name} on {niceDate(done.start_date)}.
           <br />Pay {rupees(done.amount)} at the centre.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <a className="btn-white" target="_blank" rel="noopener noreferrer" data-track="Hero booking: WhatsApp"
+          <a className="btn-primary" target="_blank" rel="noopener noreferrer" data-track="Hero booking: WhatsApp"
             href={waHref(whatsapp, `Hi, I booked a day pass at ${done.location.name} on ${niceDate(done.start_date)}. Reference ${done.reference}.`)}>
             Send on WhatsApp
           </a>
-          <a className="btn-light" target="_blank" rel="noopener noreferrer" href={mapLink(done.location.map_query || done.location.address)}>Directions</a>
+          <a className="btn-ghost" target="_blank" rel="noopener noreferrer" href={mapLink(done.location.map_query || done.location.address)}>Directions</a>
         </div>
-        <button type="button" className="mt-5 self-start text-sm text-white/60 underline underline-offset-4" onClick={() => setDone(null)}>Book another pass</button>
+        <button type="button" className="mt-5 self-start text-sm text-muted underline underline-offset-4" onClick={() => setDone(null)}>Book another pass</button>
       </div>
     );
   }
 
   const tomorrow = today && nextDay(today);
-  const tab = (active: boolean) => `rounded-full px-4 py-2 text-xs font-semibold transition ${active ? 'bg-white text-ink' : 'bg-white/10 text-white hover:bg-white/20'}`;
-  const input = 'w-full rounded-xl border border-white/20 bg-white/10 px-3.5 py-3 text-sm text-white placeholder:text-white/55 focus:border-white/70 focus:bg-white/15';
+  const startTracking = (e: React.FocusEvent) => {
+    if (!started.current && (e.target as HTMLElement).matches('input[name]')) { started.current = true; track('booking_started', plan.name); }
+  };
+  const pill = (active: boolean) => `rounded-full border px-4 py-2 text-sm font-semibold transition ${active ? 'border-navy bg-navy text-white' : 'border-transparent bg-white hover:border-navy'}`;
+  const box = 'w-full min-w-0 rounded-full border border-transparent bg-white px-5 py-3 text-sm placeholder:text-slate-500 focus:border-navy';
 
   return (
-    <form
-      id="book"
-      onSubmit={submit}
-      onFocus={(e) => {
-        if (!started.current && (e.target as HTMLElement).matches('input[name]')) { started.current = true; track('booking_started', plan.name); }
-      }}
-      className={`${shell} scroll-mt-24 p-5 sm:p-6`}
-    >
-      <div className="flex items-end justify-between gap-4">
-        <div>
-          <h2 className="text-2xl leading-none">Book a day pass</h2>
-          <p className="mt-1.5 text-xs text-white/65">Reserve now, pay at the centre</p>
-          {plan.original_price && plan.original_price > plan.price ? <p className="deal-chip mt-2.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold"><span className="pulse-dot" />SAVE {Math.round((1 - plan.price / plan.original_price) * 100)}% TODAY</p> : null}
+    <form id="book" onSubmit={submit} onFocus={startTracking} className="relative scroll-mt-28 rounded-lg bg-panel px-4 pb-4 pt-7 text-ink shadow-2xl shadow-black/20 sm:px-7">
+      <p className="absolute -top-4 left-4 rounded-full bg-accent px-6 py-1.5 text-sm font-bold text-white sm:left-7">Book your day pass</p>
+
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Date">
+          <button type="button" className={pill(date === today)} aria-pressed={date === today} onClick={() => setDate(today)}>Today</button>
+          <button type="button" className={pill(date === tomorrow)} aria-pressed={date === tomorrow} onClick={() => setDate(tomorrow)}>Tomorrow</button>
+          <input type="date" aria-label="Another date" min={today} value={date} onChange={(e) => e.target.value && setDate(e.target.value)}
+            className={`rounded-full border bg-white px-3 py-[7px] text-sm ${date && date !== today && date !== tomorrow ? 'border-navy' : 'border-transparent'}`} />
         </div>
-        <p className="text-right font-display text-4xl font-bold leading-none text-amber-300">
-          {plan.original_price && plan.original_price > plan.price ? <s className="mr-1.5 text-sm font-normal text-white/45">{rupees(plan.original_price)}</s> : null}
-          {rupees(plan.price)}
-        </p>
-      </div>
-
-      <div className="mt-5 flex items-center gap-2" role="group" aria-label="Date">
-        <button type="button" className={tab(date === today)} aria-pressed={date === today} onClick={() => setDate(today)}>Today</button>
-        <button type="button" className={tab(date === tomorrow)} aria-pressed={date === tomorrow} onClick={() => setDate(tomorrow)}>Tomorrow</button>
-        <input type="date" aria-label="Another date" min={today} value={date} onChange={(e) => e.target.value && setDate(e.target.value)}
-          className={`min-w-0 flex-1 rounded-full border bg-white/10 px-3 py-2 text-xs text-white [color-scheme:dark] ${date && date !== today && date !== tomorrow ? 'border-white/70' : 'border-white/20'}`} />
-      </div>
-
-      <fieldset className="mt-4">
-        <legend className="text-xs font-semibold text-teal-200">Seats left {date === today ? 'today' : date ? `on ${niceDate(date)}` : ''}</legend>
-        <div className="mt-2 space-y-1.5" aria-live="polite">
+        <div className="flex flex-wrap items-center gap-2" role="radiogroup" aria-label="Centre" aria-live="polite">
           {locations.map((l) => {
             const info = seatsFor(l.id);
             if (current && !info) return null;
             const full = info?.left === 0;
-            const low = !!info && info.left > 0 && info.left <= 5;
-            const share = info && info.total ? Math.max(4, Math.round((info.left / info.total) * 100)) : 0;
             return (
-              <label key={l.id} className={`block rounded-2xl border px-3.5 py-2.5 transition has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-white ${picked === l.id ? 'border-white/70 bg-white/20' : 'border-white/10 bg-white/5 hover:bg-white/10'} ${full ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}`}>
+              <label key={l.id} className={`${pill(picked === l.id)} flex items-center gap-2 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-navy ${full ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}`}>
                 <input type="radio" name="centre" className="sr-only" checked={picked === l.id} disabled={full} onChange={() => setChosen(l.id)} />
-                <span className="flex items-center justify-between gap-3">
-                  <span className="min-w-0">
-                    <span className="block truncate text-sm font-medium">{l.name}</span>
-                    <span className="block text-xs text-white/55">{l.area}</span>
-                  </span>
-                  <span className="shrink-0 text-right">
-                    {!info ? <span className="text-xs text-white/40">…</span> : full ? <span className="text-xs font-semibold">Full</span> : (
-                      <>
-                        <span className={`text-xl font-semibold leading-none ${low ? 'text-amber-300' : 'text-white'}`}>{info.left}</span>
-                        <span className="ml-1 text-xs text-white/55">of {info.total}</span>
-                      </>
-                    )}
-                  </span>
-                </span>
-                {info && !full && <span aria-hidden className="mt-2 block h-1 overflow-hidden rounded-full bg-white/15"><span className={`grow block h-full rounded-full ${low ? 'bg-amber-300' : 'bg-teal-300'}`} style={{ width: `${share}%` }} /></span>}
+                {l.name}
+                <span className={`text-xs font-bold ${picked === l.id ? 'text-lite' : info && info.left <= 5 ? 'text-orange-600' : 'text-emerald-700'}`}>{!info ? '…' : full ? 'Full' : `${info.left} left`}</span>
               </label>
             );
           })}
         </div>
-      </fieldset>
-
-      {current && current.centres.length === 0 && <p className="mt-3 text-sm text-amber-200">{current.message || 'Day passes are not available on this date.'}</p>}
-      {loadError && <p role="alert" className="mt-3 text-sm text-amber-200">{loadError}</p>}
-
-      <div className="mt-4 grid grid-cols-2 gap-2">
-        <input name="name" required minLength={2} autoComplete="name" aria-label="Your name" placeholder="Your name" className={input} />
-        <input name="phone" type="tel" required autoComplete="tel" aria-label="Mobile number" placeholder="Mobile number" className={input} />
-        <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       </div>
 
-      {error && <p role="alert" className="mt-3 text-sm text-amber-200">{error}</p>}
-
-      <div className="mt-2 flex gap-2">
-        <div className="flex items-center rounded-full border border-white/20 bg-white/10" role="group" aria-label="Number of passes">
-          <button type="button" className="rounded-full p-3 disabled:opacity-30" disabled={count <= 1} onClick={() => setSeats(count - 1)} aria-label="One pass fewer"><Minus className="size-4" /></button>
-          <output className="w-5 text-center text-sm font-semibold">{count}</output>
-          <button type="button" className="rounded-full p-3 disabled:opacity-30" disabled={count >= left} onClick={() => setSeats(count + 1)} aria-label="One more pass"><Plus className="size-4" /></button>
+      <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto_auto]">
+        <input name="name" required minLength={2} autoComplete="name" aria-label="Your name" placeholder="Your name" className={box} />
+        <input name="phone" type="tel" required autoComplete="tel" aria-label="Mobile number" placeholder="Mobile number" className={box} />
+        <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
+        <div className="flex items-center justify-center rounded-full bg-white" role="group" aria-label="Number of passes">
+          <button type="button" className="p-3 disabled:opacity-30" disabled={count <= 1} onClick={() => setSeats(count - 1)} aria-label="One pass fewer"><Minus className="size-4" /></button>
+          <output className="w-6 text-center text-sm font-bold">{count}</output>
+          <button type="button" className="p-3 disabled:opacity-30" disabled={count >= left} onClick={() => setSeats(count + 1)} aria-label="One more pass"><Plus className="size-4" /></button>
         </div>
-        <button type="submit" disabled={!location || !left || sending} className="btn-deal flex-1 !py-3.5" data-track="Hero booking: Reserve">
-          {sending ? 'Booking…' : `Reserve · ${rupees(amount)}`}
+        <button type="submit" disabled={!location || !left || sending} data-track="Hero booking: Reserve"
+          className="flex items-center justify-center gap-6 rounded-full bg-deal px-8 py-3 font-extrabold transition hover:bg-deal-dark disabled:cursor-not-allowed disabled:opacity-60">
+          {sending ? 'Booking…' : `Reserve · ${rupees(amount)}`}<span aria-hidden>▸</span>
         </button>
       </div>
 
-      <p className="mt-3 text-center text-xs text-white/65">
-        Need a desk, cabin or meeting room? <Link href="/book" className="font-medium text-white underline underline-offset-4">See all options</Link>
-      </p>
+      {current && current.centres.length === 0 && <p className="mt-2 text-sm text-red-700">{current.message || 'Day passes are not available on this date.'}</p>}
+      {loadError && <p role="alert" className="mt-2 text-sm text-red-700">{loadError}</p>}
+      {error && <p role="alert" className="mt-2 text-sm text-red-700">{error}</p>}
+
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+        <AgreeBox className="!text-[11px]" />
+        <p className="text-xs">No online payment · pay at the centre · cancel anytime</p>
+      </div>
     </form>
   );
 }

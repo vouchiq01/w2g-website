@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import { getSite } from '@/lib/api';
 import { pageMeta, breadcrumbs } from '@/lib/seo';
-import { JsonLd } from '@/components/ui';
+import { JsonLd, Split } from '@/components/ui';
 import { BookingForm } from '@/components/BookingForm';
 
 export const generateMetadata = () =>
@@ -12,7 +12,8 @@ export default async function Book() {
   return (
     <section className="wrap py-10 sm:py-14">
       <JsonLd data={breadcrumbs([['Book', '/book']])} />
-      <h1 className="text-5xl font-semibold sm:text-7xl">Book your space</h1>
+      <p className="eyebrow">Reserve</p>
+      <h1 className="mt-3 text-4xl sm:text-6xl"><Split text="Book your space" /></h1>
       <p className="lead mb-10">Live availability, instant reference, pay at the centre.</p>
       <Suspense fallback={<div className="card min-h-[30rem]" />}>
         <BookingForm brands={brands} locations={locations} plans={plans} booking={booking} whatsapp={site.whatsapp} />

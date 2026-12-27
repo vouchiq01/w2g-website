@@ -20,7 +20,7 @@ export default async function Blog() {
             <div className="relative aspect-[16/10] overflow-hidden"><Photo src={p.cover_url} alt="" sizes="(max-width: 640px) 100vw, 33vw" className="transition duration-500 group-hover:scale-105" /></div>
             <div className="p-5">
               <p className="text-xs text-muted">{niceDate(p.published_at)}{p.tags[0] ? ` · ${p.tags[0]}` : ''}</p>
-              <h2 className="mt-2 text-xl font-semibold">{p.title}</h2>
+              <h2 className="mt-2 text-xl font-extrabold leading-snug">{p.title}</h2>
               <p className="mt-2 text-sm text-muted">{p.excerpt}</p>
             </div>
           </Link>

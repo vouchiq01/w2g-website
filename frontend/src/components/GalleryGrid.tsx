@@ -22,19 +22,19 @@ export function GalleryGrid({ photos }: { photos: PhotoType[] }) {
     <>
       <div className="flex flex-wrap gap-2">
         {categories.map((c) => (
-          <button key={c} type="button" onClick={() => setCategory(c)} className={`rounded-xl px-4 py-2 text-sm font-medium capitalize ${c === category ? 'bg-ink text-white' : 'bg-white'}`}>{c}</button>
+          <button key={c} type="button" onClick={() => setCategory(c)} className={`rounded-full px-5 py-2.5 text-sm font-bold capitalize transition ${c === category ? 'bg-navy text-white' : 'bg-panel hover:bg-hairline'}`}>{c}</button>
         ))}
       </div>
       <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3">
         {shown.map((p, i) => (
-          <button key={p.id} type="button" onClick={() => setIndex(i)} className="group relative aspect-[4/3] overflow-hidden rounded-xl" aria-label={`View photo: ${p.caption || 'workspace'}`}>
+          <button key={p.id} type="button" onClick={() => setIndex(i)} className="group relative aspect-[4/3] overflow-hidden rounded-lg" aria-label={`View photo: ${p.caption || 'workspace'}`}>
             <Photo src={p.image_url} alt={p.caption || 'Work2Gather workspace'} sizes="(max-width: 768px) 50vw, 33vw" className="transition duration-500 group-hover:scale-105" />
-            {p.caption && <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 p-3 text-left text-sm font-medium text-white">{p.caption}</span>}
+            {p.caption && <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 p-3 text-left text-sm font-medium text-white">{p.caption}</span>}
           </button>
         ))}
       </div>
       <dialog ref={dialog} onClose={() => setIndex(null)} onKeyDown={(e) => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); }}
-        className="m-auto w-[min(1100px,94vw)] bg-transparent text-white backdrop:bg-ink/90">
+        className="m-auto w-[min(1100px,94vw)] bg-transparent text-white backdrop:bg-black/90">
         {current && (
           <figure>
             {/* eslint-disable-next-line @next/next/no-img-element */}

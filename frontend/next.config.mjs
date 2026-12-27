@@ -7,9 +7,9 @@ const oldUrls = {
   '/managed-office': '/solutions/managed-office',
   '/virtual-office': '/solutions/virtual-office',
   '/ambika-corner': '/locations/kasturi-nagar-ambika-corner',
-  '/icici-bank-building': '/locations/kasturi-nagar-rs-complex',
+  '/icici-bank-building': '/locations',
   '/kasturi-nagar-new-branch': '/locations/kasturi-nagar-ms-plaza',
-  '/rajaji-nagar': '/locations/rajaji-nagar',
+  '/rajaji-nagar': '/locations',
   '/blogs': '/blog',
 };
 

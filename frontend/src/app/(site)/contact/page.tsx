@@ -22,13 +22,13 @@ export default async function Contact() {
             { Icon: MessageCircle, title: 'WhatsApp', value: 'Chat with our team', href: waHref(site.whatsapp) },
             { Icon: Mail, title: 'Email', value: site.email, href: `mailto:${site.email}` },
           ].map(({ Icon, title, value, href }) => (
-            <a key={title} href={href} className="card flex items-center gap-4 p-5 hover:border-ink">
-              <span className="rounded-xl bg-accent/40 p-3 text-accent-dark"><Icon aria-hidden /></span>
+            <a key={title} href={href} className="card lift flex items-center gap-4 p-5">
+              <span className="rounded-full bg-accent p-3 text-white"><Icon aria-hidden /></span>
               <span><span className="block text-xs font-medium uppercase tracking-wider text-muted">{title}</span><span className="font-medium">{value}</span></span>
             </a>
           ))}
           <div className="card p-5 text-sm">
-            <p className="font-display text-lg font-semibold">Our centres</p>
+            <p className="text-lg font-extrabold">Our centres</p>
             {locations.map((l) => <p key={l.id} className="mt-3"><b>{l.name}</b><span className="block text-muted">{l.address} {l.pincode}</span></p>)}
           </div>
         </div>

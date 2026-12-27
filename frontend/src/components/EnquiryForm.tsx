@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { CheckCircle2 } from 'lucide-react';
 import { api, visitorId } from '@/lib/client';
+import { AgreeBox } from './AgreeBox';
 
 export function EnquiryForm({ locations, interests }: { locations: { id: number; name: string }[]; interests: string[] }) {
   const params = useSearchParams();
@@ -30,7 +31,7 @@ export function EnquiryForm({ locations, interests }: { locations: { id: number;
     return (
       <div className="card p-8 text-center" role="status">
         <CheckCircle2 className="mx-auto size-12 text-[#1fa855]" aria-hidden />
-        <h2 className="mt-4 text-2xl font-semibold">Thank you</h2>
+        <h2 className="mt-4 text-2xl font-extrabold">Thank you</h2>
         <p className="mt-2 text-muted">We have your message and will call you back soon.</p>
       </div>
     );
@@ -39,7 +40,7 @@ export function EnquiryForm({ locations, interests }: { locations: { id: number;
   const options = interest && !interests.includes(interest) ? [interest, ...interests] : interests;
   return (
     <form onSubmit={submit} className="card grid gap-4 p-6 sm:grid-cols-2 sm:p-8">
-      <h2 className="text-2xl font-semibold sm:col-span-2">Request a call back</h2>
+      <h2 className="text-2xl font-extrabold sm:col-span-2">Request a call back</h2>
       <label><span className="label">Name *</span><input name="name" required minLength={2} autoComplete="name" className="field" /></label>
       <label><span className="label">Phone *</span><input name="phone" required type="tel" autoComplete="tel" className="field" /></label>
       <label><span className="label">Email</span><input name="email" type="email" autoComplete="email" className="field" /></label>
@@ -57,6 +58,7 @@ export function EnquiryForm({ locations, interests }: { locations: { id: number;
       <label className="sm:col-span-2"><span className="label">Message</span><textarea name="message" rows={4} className="field" /></label>
       <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       {error && <p role="alert" className="text-sm font-medium text-rose-600 sm:col-span-2">{error}</p>}
+      <AgreeBox className="sm:col-span-2" />
       <button type="submit" disabled={state === 'sending'} className="btn-primary sm:col-span-2">{state === 'sending' ? 'Sending…' : 'Send enquiry'}</button>
     </form>
   );

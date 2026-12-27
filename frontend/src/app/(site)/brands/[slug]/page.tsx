@@ -34,8 +34,8 @@ export default async function BrandPage(props: Props) {
         <Link href={`/book${centres[0] ? `?location=${centres[0].id}` : ''}`} className="btn-primary">Book {brand.name}</Link>
       </PageHero>
       <section className="wrap section">
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {brand.features.map((f) => <li key={f} className="card flex gap-3 rounded-xl p-5 text-sm font-medium"><Check className="size-5 shrink-0 text-accent-dark" aria-hidden />{f}</li>)}
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {brand.features.map((f) => <li key={f} className="card flex gap-3 p-5 text-sm font-bold"><Check className="size-5 shrink-0 text-accent-dark" aria-hidden />{f}</li>)}
         </ul>
         <div className="mt-20">
           <Heading title={`${brand.name} plans`} />
@@ -48,7 +48,7 @@ export default async function BrandPage(props: Props) {
         {centres.length > 0 && (
           <div className="mt-20">
             <Heading title="Where to find it" />
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{centres.map((l) => <LocationCard key={l.id} location={l} brand={brand} />)}</div>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2">{centres.map((l) => <LocationCard key={l.id} location={l} brand={brand} />)}</div>
           </div>
         )}
       </section>

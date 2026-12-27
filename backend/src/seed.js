@@ -35,7 +35,7 @@ export async function seedIfEmpty() {
     for (const [i, page] of content.pages.entries()) await insert('pages', { ...page, sort: i }, q);
     for (const [i, a] of content.amenities.entries()) await insert('amenities', { ...a, sort: i }, q);
     for (const [i, [file, caption, category]] of content.gallery.entries()) {
-      await insert('gallery', { image_url: UPLOADS + file, caption, category, sort: i }, q);
+      await insert('gallery', { image_url: file.startsWith('/') ? file : UPLOADS + file, caption, category, sort: i }, q);
     }
     for (const [i, t] of content.testimonials.entries()) await insert('testimonials', { ...t, sort: i }, q);
     for (const [i, [name, file]] of content.clients.entries()) {

@@ -55,7 +55,7 @@ test('month arithmetic clamps to the end of short months', () => {
 });
 
 test('public site data hides internal fields', () => {
-  assert.equal(site.locations.length, 4);
+  assert.equal(site.locations.length, 2);
   assert.equal(plan('day-pass').price, 99);
   assert.equal('price_confirmed' in plan('day-pass'), false);
   assert.equal(site.blog, undefined);
@@ -64,21 +64,21 @@ test('public site data hides internal fields', () => {
 test('day pass quote is priced by the server', async () => {
   const { data } = await call('/api/quote', {
     method: 'POST',
-    body: { plan_id: plan('day-pass').id, location_id: centre('rajaji-nagar').id, start_date: tomorrow(), seats: 3, quantity: 2, amount: 1 },
+    body: { plan_id: plan('day-pass').id, location_id: centre('kasturi-nagar-ambika-corner').id, start_date: tomorrow(), seats: 3, quantity: 2, amount: 1 },
   });
   assert.equal(data.amount, 99 * 3 * 2);
   assert.equal(data.available, true);
 });
 
 test('rejects past dates and plans from another brand', async () => {
-  const past = await call('/api/quote', { method: 'POST', body: { plan_id: plan('day-pass').id, location_id: centre('rajaji-nagar').id, start_date: '2020-01-01' } });
+  const past = await call('/api/quote', { method: 'POST', body: { plan_id: plan('day-pass').id, location_id: centre('kasturi-nagar-ambika-corner').id, start_date: '2020-01-01' } });
   assert.equal(past.status, 400);
-  const wrong = await call('/api/quote', { method: 'POST', body: { plan_id: plan('platinum-hot-desk').id, location_id: centre('rajaji-nagar').id, start_date: tomorrow() } });
+  const wrong = await call('/api/quote', { method: 'POST', body: { plan_id: plan('platinum-hot-desk').id, location_id: centre('kasturi-nagar-ambika-corner').id, start_date: tomorrow() } });
   assert.match(wrong.data.error, /not offered/);
 });
 
 test('a meeting room cannot be double booked', async () => {
-  const body = { plan_id: plan('gold-meeting-room').id, location_id: centre('rajaji-nagar').id, start_date: tomorrow(), start_time: '10:00', quantity: 2, name: 'Asha', phone: '9876543210' };
+  const body = { plan_id: plan('gold-meeting-room').id, location_id: centre('kasturi-nagar-ambika-corner').id, start_date: tomorrow(), start_time: '10:00', quantity: 2, name: 'Asha', phone: '9876543210' };
   const results = await Promise.all([
     call('/api/bookings', { method: 'POST', body }),
     call('/api/bookings', { method: 'POST', body: { ...body, start_time: '11:00' } }),
@@ -89,9 +89,9 @@ test('a meeting room cannot be double booked', async () => {
 });
 
 test('seat capacity is shared between day passes and hot desks', async () => {
-  const location_id = centre('rajaji-nagar').id; // 16 open seats
+  const location_id = centre('kasturi-nagar-ambika-corner').id; // 20 open seats
   const date = addDays(todayIST(), 10);
-  const first = await call('/api/bookings', { method: 'POST', body: { plan_id: plan('gold-hot-desk').id, location_id, start_date: date, seats: 15, name: 'Team', phone: '9876500000' } });
+  const first = await call('/api/bookings', { method: 'POST', body: { plan_id: plan('gold-hot-desk').id, location_id, start_date: date, seats: 19, name: 'Team', phone: '9876500000' } });
   assert.equal(first.status, 201);
   const full = await call('/api/bookings', { method: 'POST', body: { plan_id: plan('day-pass').id, location_id, start_date: addDays(date, 3), seats: 2, name: 'Ravi', phone: '9876500001' } });
   assert.equal(full.status, 409);
@@ -108,7 +108,7 @@ test('customer can look up and cancel only with the matching phone', async () =>
 });
 
 test('offer codes apply only when valid', async () => {
-  const body = { plan_id: plan('gold-dedicated-desk').id, location_id: centre('rajaji-nagar').id, start_date: tomorrow(), offer_code: 'w2gstart' };
+  const body = { plan_id: plan('gold-dedicated-desk').id, location_id: centre('kasturi-nagar-ambika-corner').id, start_date: tomorrow(), offer_code: 'w2gstart' };
   assert.match((await call('/api/quote', { method: 'POST', body })).data.offer_error, /not valid/);
   const offers = (await call('/api/admin/content/offers', { auth: true })).data;
   await call(`/api/admin/content/offers/${offers.find((o) => o.code === 'W2GSTART').id}`, { method: 'PUT', auth: true, body: { active: true } });
@@ -129,7 +129,7 @@ test('admin dashboard, analytics and CSV export work', async () => {
   assert.equal(analytics.data.referrers[0].label, 'google.com');
   assert.equal(analytics.data.daily.length, 7);
   assert.equal((await call('/api/admin/visitors?live=1', { auth: true })).data.length, 1);
-  await call('/api/admin/bookings', { method: 'POST', auth: true, body: { plan_id: plan('day-pass').id, location_id: centre('rajaji-nagar').id, start_date: tomorrow(), name: '=HYPERLINK("x")', phone: '9876522222' } });
+  await call('/api/admin/bookings', { method: 'POST', auth: true, body: { plan_id: plan('day-pass').id, location_id: centre('kasturi-nagar-ambika-corner').id, start_date: tomorrow(), name: '=HYPERLINK("x")', phone: '9876522222' } });
   const csv = await call('/api/admin/bookings.csv', { auth: true });
   assert.ok(csv.data.includes(`"'=HYPERLINK`));
 });
@@ -156,12 +156,12 @@ test('near-duplicate blog titles are detected', () => {
 
 test('day pass availability counts down as seats are booked', async () => {
   const date = addDays(todayIST(), 9);
-  const centreId = centre('rajaji-nagar').id;
+  const centreId = centre('kasturi-nagar-ambika-corner').id;
   const read = async () => (await call(`/api/availability/day-pass?date=${date}`)).data;
 
   const before = await read();
   assert.equal(before.plan_id, plan('day-pass').id);
-  assert.equal(before.centres.length, 4);
+  assert.equal(before.centres.length, 2);
   const start = before.centres.find((c) => c.location_id === centreId);
   assert.equal(start.left, start.total);
 

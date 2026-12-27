@@ -29,10 +29,31 @@ function stored(storage: 'localStorage' | 'sessionStorage', key: string) {
   }
 }
 
-export const visitorId = () => stored('localStorage', 'w2g_vid');
+// The visitor's answer to the website notice: 'accepted', 'declined' or nothing yet.
+export const CONSENT_KEY = 'w2g_consent';
+export function getConsent(): 'accepted' | 'declined' | null {
+  try {
+    const value = localStorage.getItem(CONSENT_KEY);
+    return value === 'accepted' || value === 'declined' ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+export function setConsent(value: 'accepted' | 'declined') {
+  try {
+    localStorage.setItem(CONSENT_KEY, value);
+    // Declining removes anything we stored earlier.
+    if (value === 'declined') { localStorage.removeItem('w2g_vid'); sessionStorage.removeItem('w2g_sid'); }
+  } catch { /* storage blocked: the choice simply is not remembered */ }
+  window.dispatchEvent(new CustomEvent('w2g:consent', { detail: value }));
+}
+
+// Nothing is stored or sent about a visit until the visitor accepts.
+export const visitorId = () => (getConsent() === 'accepted' ? stored('localStorage', 'w2g_vid') : '');
 
 export function track(type: 'pageview' | 'ping' | 'click' | 'booking_started', label = '') {
-  if (navigator.doNotTrack === '1') return;
+  if (navigator.doNotTrack === '1' || getConsent() !== 'accepted') return;
   const visitor_id = visitorId();
   if (!visitor_id) return;
   const params = new URLSearchParams(location.search);

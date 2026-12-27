@@ -5,7 +5,7 @@ export function ReserveHere({ locationId, name }: { locationId: number; name: st
   return (
     <button
       type="button"
-      className="pointer-events-auto rounded-full bg-white px-4 py-2 text-xs font-semibold text-ink shadow transition hover:bg-teal-100"
+      className="rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-white transition hover:bg-accent-dark"
       data-track={`Centre card: Reserve ${name}`}
       onClick={() => {
         window.dispatchEvent(new CustomEvent('w2g:centre', { detail: locationId }));

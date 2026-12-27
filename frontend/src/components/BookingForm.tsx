@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { CheckCircle2, Minus, Plus } from 'lucide-react';
 import { api, track, visitorId } from '@/lib/client';
+import { AgreeBox } from './AgreeBox';
 import { PER_SEAT, mapLink, niceDate, priceSuffix, rupees, todayIST, waHref } from '@/lib/format';
 import type { Site } from '@/lib/types';
 
@@ -40,7 +41,12 @@ export function BookingForm({ brands, locations, plans, booking, whatsapp }: Pro
   const plan = available.find((p) => p.id === planId) || available.find((p) => p.kind === initialPlan?.kind) || available[0];
   const unit = plan?.billing_unit || 'day';
 
-  useEffect(() => { setDate((d) => d || todayIST()); }, []);
+  // Today, unless the centres have already closed for the day.
+  useEffect(() => {
+    const now = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' });
+    const day = now < booking.close_time ? todayIST() : new Date(Date.parse(`${todayIST()}T00:00:00Z`) + 86400000).toISOString().slice(0, 10);
+    setDate((d) => d || day);
+  }, [booking.close_time]);
 
   const times = useMemo(() => {
     const minutes = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
@@ -92,7 +98,7 @@ export function BookingForm({ brands, locations, plans, booking, whatsapp }: Pro
     return (
       <div className="card mx-auto max-w-xl p-8 text-center" role="status">
         <CheckCircle2 className="mx-auto size-14 text-[#1fa855]" aria-hidden />
-        <h2 className="mt-4 text-3xl font-semibold">{done.status === 'confirmed' ? 'You are booked' : 'Booking received'}</h2>
+        <h2 className="mt-4 text-3xl font-extrabold">{done.status === 'confirmed' ? 'You are booked' : 'Booking received'}</h2>
         <p className="mt-2 text-muted">{booking.success_message}</p>
         <p className="mt-6 text-xs font-medium uppercase tracking-wider text-muted">Your reference</p>
         <p className="font-display text-4xl font-semibold tracking-wide text-accent-dark">{done.reference}</p>
@@ -125,7 +131,7 @@ export function BookingForm({ brands, locations, plans, booking, whatsapp }: Pro
       <div className="space-y-6">
         <fieldset className="card p-6">
           <legend className="sr-only">Choose a centre</legend>
-          <h2 className="text-xl font-semibold">1. Choose a centre</h2>
+          <h2 className="text-xl font-extrabold">1. Choose a centre</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {locations.map((l) => (
               <Choice key={l.id} name="centre" checked={l.id === locationId} onChange={() => setLocationId(l.id)}
@@ -136,7 +142,7 @@ export function BookingForm({ brands, locations, plans, booking, whatsapp }: Pro
 
         <fieldset className="card p-6">
           <legend className="sr-only">Pick a plan</legend>
-          <h2 className="text-xl font-semibold">2. Pick a plan</h2>
+          <h2 className="text-xl font-extrabold">2. Pick a plan</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {available.map((p) => (
               <Choice key={p.id} name="plan" checked={p.id === plan?.id} onChange={() => { setPlanId(p.id); setQuantity(1); }}
@@ -146,7 +152,7 @@ export function BookingForm({ brands, locations, plans, booking, whatsapp }: Pro
         </fieldset>
 
         <div className="card p-6">
-          <h2 className="text-xl font-semibold">3. When</h2>
+          <h2 className="text-xl font-extrabold">3. When</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <label><span className="label">{unit === 'month' || unit === 'year' ? 'Start date' : 'Date'}</span>
               <input type="date" required className="field" min={todayIST()} value={date} onChange={(e) => setDate(e.target.value)} />
@@ -162,7 +168,7 @@ export function BookingForm({ brands, locations, plans, booking, whatsapp }: Pro
         </div>
 
         <div className="card p-6">
-          <h2 className="text-xl font-semibold">4. Your details</h2>
+          <h2 className="text-xl font-extrabold">4. Your details</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <label><span className="label">Name *</span><input name="name" required minLength={2} autoComplete="name" className="field" /></label>
             <label><span className="label">Phone *</span><input name="phone" type="tel" required autoComplete="tel" placeholder="10 digit mobile" className="field" /></label>
@@ -175,7 +181,7 @@ export function BookingForm({ brands, locations, plans, booking, whatsapp }: Pro
       </div>
 
       <aside className="card p-6 lg:sticky lg:top-24">
-        <h2 className="text-xl font-semibold">Summary</h2>
+        <h2 className="text-xl font-extrabold">Summary</h2>
         <dl className="mt-4 space-y-2 text-sm">
           <Row label="Centre" value={location?.name} />
           <Row label="Plan" value={plan?.name} />
@@ -206,7 +212,8 @@ export function BookingForm({ brands, locations, plans, booking, whatsapp }: Pro
         </div>
 
         {error && <p role="alert" className="mt-4 text-sm font-medium text-rose-600">{error}</p>}
-        <button type="submit" disabled={!ready || sending} className="btn-primary mt-5 w-full" data-track="Booking: Confirm">{sending ? 'Booking…' : 'Confirm booking'}</button>
+        <AgreeBox className="mt-5" />
+        <button type="submit" disabled={!ready || sending} className="btn-primary mt-4 w-full" data-track="Booking: Confirm">{sending ? 'Booking…' : 'Confirm booking'}</button>
         <p className="mt-3 text-center text-xs text-muted">No online payment. Pay at the centre.</p>
       </aside>
     </form>
@@ -219,7 +226,7 @@ function Row({ label, value }: { label: string; value?: string }) {
 
 function Choice({ name, checked, onChange, title, sub }: { name: string; checked: boolean; onChange: () => void; title: string; sub: string }) {
   return (
-    <label className={`cursor-pointer rounded-xl border-2 p-4 transition has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ink ${checked ? 'border-ink bg-accent/25' : 'border-ink/10 hover:border-ink/30'}`}>
+    <label className={`cursor-pointer rounded-lg border-2 p-4 transition has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-navy ${checked ? 'border-navy bg-navy text-white [&_span]:text-white' : 'border-transparent bg-white hover:border-navy'}`}>
       <input type="radio" name={`choice-${name}`} checked={checked} onChange={onChange} className="sr-only" />
       <span className="block font-medium">{title}</span>
       <span className="mt-0.5 block text-sm text-muted">{sub}</span>

@@ -8,6 +8,13 @@ export function Tracker() {
 
   useEffect(() => { track('pageview'); }, [pathname]);
 
+  // Count the page the visitor is on as soon as they accept.
+  useEffect(() => {
+    const onConsent = (e: Event) => { if ((e as CustomEvent).detail === 'accepted') track('pageview'); };
+    window.addEventListener('w2g:consent', onConsent);
+    return () => window.removeEventListener('w2g:consent', onConsent);
+  }, []);
+
   useEffect(() => {
     // Heartbeat so the admin can see who is on the site right now.
     const timer = setInterval(() => { if (document.visibilityState === 'visible') track('ping'); }, 45000);

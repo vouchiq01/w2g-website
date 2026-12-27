@@ -23,15 +23,15 @@ export default async function About() {
           {site.about_body.split('\n').filter(Boolean).map((p) => <p key={p}>{p}</p>)}
           <dl className="grid grid-cols-3 gap-4 pt-6">
             {stats.map(([value, label]) => (
-              <div key={label}><dt className="font-display text-4xl font-semibold text-ink">{value}</dt><dd className="mt-1 text-sm">{label}</dd></div>
+              <div key={label}><dt className="text-4xl font-extrabold text-accent">{value}</dt><dd className="mt-1 text-sm">{label}</dd></div>
             ))}
           </dl>
         </div>
-        <div className="relative aspect-[4/5] overflow-hidden rounded-3xl"><Photo src={site.about_image_url} alt="Glass cabins at Work2Gather" sizes="(max-width: 1024px) 100vw, 50vw" /></div>
+        <div className="relative aspect-[4/5] overflow-hidden rounded-lg"><Photo src={site.about_image_url} alt="Glass cabins at Work2Gather" sizes="(max-width: 1024px) 100vw, 50vw" /></div>
       </section>
       <section className="wrap pb-20">
         <ul className="grid grid-cols-2 gap-4 md:grid-cols-4">
-          {amenities.map((a) => <li key={a.id} className="card flex items-center gap-3 rounded-xl p-4 text-sm font-medium"><Icon name={a.icon} className="size-5 text-accent-dark" />{a.name}</li>)}
+          {amenities.map((a) => <li key={a.id} className="card flex items-center gap-3 p-4 text-sm font-bold"><Icon name={a.icon} className="size-5 text-accent" />{a.name}</li>)}
         </ul>
       </section>
       <CtaBand />

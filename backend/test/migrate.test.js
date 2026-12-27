@@ -22,7 +22,7 @@ test('photo paths in an already-seeded database are updated once', async () => {
   await query("delete from gallery where image_url = '/photos/space/plant.jpg'");
   await query("insert into gallery (image_url, caption) values ('/photos/w2g/Branch1-4.jpg', 'Private cabin')");
 
-  assert.equal((await migrate()).length, 1);
+  assert.equal((await migrate()).length, 2);
   assert.equal(await count(), fresh);
   assert.deepEqual(await query("select image_url from gallery where image_url like '/photos/w2g/%'"), []);
   assert.equal((await query("select image_url from offers where slug = 'day-pass-99'"))[0].image_url, '/photos/space/desk-rows.jpg');

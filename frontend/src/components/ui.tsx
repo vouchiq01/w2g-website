@@ -54,7 +54,7 @@ export function Heading({ eyebrow, title, lead, center = false }: { eyebrow?: st
 }
 
 // W2G's own photos, used behind page headers that have no picture of their own.
-const BANNERS = ['WA0010', 'Branch2-7', 'WA0046', 'WA0014', 'Branch2-9', 'WA0007'].map((n) => `/photos/w2g/${n}.jpg`);
+const BANNERS = ['reception-wide', 'open-floor', 'meeting-room', 'corridor', 'desk-rows', 'entrance'].map((n) => `/photos/space/${n}.jpg`);
 const bannerFor = (key: string) => BANNERS[[...key].reduce((n, c) => n + c.charCodeAt(0), 0) % BANNERS.length];
 
 export function PageHero({ eyebrow, title, lead, image, children }: { eyebrow?: string; title: string; lead?: string; image?: string; children?: React.ReactNode }) {
@@ -146,19 +146,19 @@ export function Faq({ items }: { items: { id: number; question: string; answer: 
 }
 
 // The curved edge into the dark close of a page, with one last invitation to book.
-export function CtaBand({ title = 'Make today count.', lead = 'A quiet desk, a strong connection and a fresh coffee are waiting. Reserve now and pay when you arrive.', image = '/photos/w2g/Branch1-4.jpg' }: { title?: string; lead?: string; image?: string }) {
+export function CtaBand({ title = 'Make today count.', lead = 'A quiet desk, a strong connection and a fresh coffee are waiting. Reserve now and pay when you arrive.', image = '/photos/space/hallway.jpg' }: { title?: string; lead?: string; image?: string }) {
   return (
     <section className="bg-[#0f0f0f] text-white">
-      <svg viewBox="0 0 1440 160" preserveAspectRatio="none" className="block h-24 w-full bg-white sm:h-40" aria-hidden>
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none" className="block h-12 w-full bg-white sm:h-40" aria-hidden>
         <path d="M0 110C420 190 1020 120 1440 0V160H0Z" fill="#5c5c5c" />
         <path d="M0 140C420 200 1020 140 1440 40V160H0Z" fill="#0f0f0f" />
       </svg>
-      <div className="wrap grid items-center gap-10 pb-20 pt-6 md:grid-cols-2">
-        <div className="relative aspect-[16/10] overflow-hidden rounded-lg"><Photo src={image} alt="" sizes="(max-width: 768px) 100vw, 600px" /></div>
+      <div className="wrap grid items-center gap-10 pb-4 pt-4 sm:pb-20 sm:pt-6 md:grid-cols-2">
+        <div className="relative hidden aspect-[16/10] overflow-hidden rounded-lg md:block"><Photo src={image} alt="" sizes="(max-width: 768px) 100vw, 600px" /></div>
         <div>
-          <h2 className="text-4xl leading-tight sm:text-5xl"><Split text={title} /></h2>
-          <p className="mt-5 max-w-md text-lg leading-relaxed text-white/85">{lead}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-4">
+          <h2 className="text-3xl leading-tight sm:text-5xl"><Split text={title} /></h2>
+          <p className="mt-3 max-w-md text-base sm:mt-5 sm:text-lg leading-relaxed text-white/85">{lead}</p>
+          <div className="mt-5 flex flex-wrap items-center gap-x-10 gap-y-4 sm:mt-8">
             <span data-track="CTA: Book a seat"><More href="/book" light>Book a seat</More></span>
             <Link href="/contact" className="font-bold underline underline-offset-8" data-track="CTA: Schedule a visit">Schedule a visit</Link>
           </div>

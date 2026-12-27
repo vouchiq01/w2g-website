@@ -8,10 +8,10 @@
       "hero_eyebrow": "Kasturi Nagar, Bengaluru",
       "hero_title": "Show up. Plug in.",
       "hero_subtitle": "Day passes, dedicated desks, private cabins and fully managed offices. Walk in, plug in and get going.",
-      "hero_image_url": "/photos/w2g/WA0010.jpg",
+      "hero_image_url": "/photos/space/hallway.jpg",
       "about_title": "Built for people who build things",
       "about_body": "Work2Gather is a coworking and managed office space in Bengaluru for freelancers, remote professionals, startups and growing teams.\n\nWe look after the internet, power backup, housekeeping, security and the coffee, so you can look after your work. Take a single day pass or a whole floor, and change plans as your team changes.",
-      "about_image_url": "/photos/w2g/WA0014.jpg",
+      "about_image_url": "/photos/space/logo-wall.jpg",
       "phone": "+91 95382 30496",
       "phone_alt": "+91 96119 65087",
       "whatsapp": "919538230496",
@@ -52,7 +52,7 @@
       "tagline": "Smart, lively and great value",
       "description": "Bright, energetic coworking floors with everything you need for a productive day, priced for freelancers, students and early-stage teams.",
       "accent": "gold",
-      "image_url": "/photos/w2g/Branch2-7.jpg",
+      "image_url": "/photos/space/open-floor.jpg",
       "features": [
         "Open coworking floors",
         "High-speed internet and power backup",
@@ -67,7 +67,7 @@
       "tagline": "Our newest, most refined spaces",
       "description": "Glass cabins, calm interiors and a polished reception experience for teams that host clients and want their office to say something.",
       "accent": "platinum",
-      "image_url": "/photos/w2g/WA0014.jpg",
+      "image_url": "/photos/space/corridor.jpg",
       "features": [
         "Newly fitted interiors",
         "Glass private cabins",
@@ -87,7 +87,7 @@
       "pincode": "560043",
       "map_query": "Work2Gather MS Plaza 627 5th Main Rd OMBR Layout Kasturi Nagar Bengaluru 560043",
       "description": "Our newest centre, close to banks, restaurants and major IT hubs, with fresh interiors, glass cabins and a conference room.",
-      "image_url": "/photos/w2g/WA0007.jpg",
+      "image_url": "/photos/space/entrance.jpg",
       "sort": 1,
       "inventory": {
         "flex": 24,
@@ -106,7 +106,7 @@
       "pincode": "560043",
       "map_query": "Work2Gather Ambika Corner 3rd Cross Rd Kasturi Nagar Bengaluru 560043",
       "description": "Our first home in Kasturi Nagar, with lifts and parking, minutes from Krishnarajapuram junction and Gopalan Signature Mall.",
-      "image_url": "/photos/w2g/Branch2-9.jpg",
+      "image_url": "/photos/space/desk-rows.jpg",
       "sort": 2,
       "inventory": {
         "flex": 20,
@@ -341,7 +341,7 @@
       "show_banner": true,
       "active": true,
       "sort": 1,
-      "image_url": "/photos/w2g/Branch2-9.jpg"
+      "image_url": "/photos/space/desk-rows.jpg"
     },
     {
       "slug": "first-month-desk",
@@ -411,49 +411,59 @@
   ],
   "gallery": [
     [
-      "/photos/w2g/WA0010.jpg",
+      "/photos/space/reception-wide.jpg",
       "Reception",
       "interiors"
     ],
     [
-      "/photos/w2g/WA0046.jpg",
+      "/photos/space/meeting-room.jpg",
       "Conference room",
       "meeting"
     ],
     [
-      "/photos/w2g/WA0014.jpg",
+      "/photos/space/corridor.jpg",
       "Glass cabins",
       "cabins"
     ],
     [
-      "/photos/w2g/Branch2-7.jpg",
+      "/photos/space/open-floor.jpg",
       "Open coworking floor",
       "workspace"
     ],
     [
-      "/photos/w2g/WA0007.jpg",
+      "/photos/space/entrance.jpg",
       "Entrance",
       "interiors"
     ],
     [
-      "/photos/w2g/Branch2-9.jpg",
+      "/photos/space/desk-rows.jpg",
       "Dedicated desks",
       "workspace"
     ],
     [
-      "/photos/w2g/Branch1-4.jpg",
-      "Private cabin",
-      "cabins"
-    ],
-    [
-      "/photos/w2g/Branch1-1.jpg",
-      "Cabin with desks",
-      "cabins"
-    ],
-    [
-      "/photos/w2g/WA0039.jpg",
+      "/photos/space/team-room.jpg",
       "Team room",
       "cabins"
+    ],
+    [
+      "/photos/space/hallway.jpg",
+      "Cabin corridor",
+      "cabins"
+    ],
+    [
+      "/photos/space/desks.jpg",
+      "Ergonomic chairs and desks",
+      "workspace"
+    ],
+    [
+      "/photos/space/computers.jpg",
+      "Computer desks",
+      "workspace"
+    ],
+    [
+      "/photos/space/plant.jpg",
+      "A greener corner",
+      "interiors"
     ]
   ],
   "testimonials": [
@@ -565,7 +575,7 @@
       "slug": "how-to-choose-a-coworking-space-in-bengaluru",
       "title": "How to choose a coworking space in Bengaluru",
       "excerpt": "Seven things worth checking before you pay for a desk, from commute to power backup.",
-      "cover_url": "/photos/w2g/WA0010.jpg",
+      "cover_url": "/photos/space/reception-wide.jpg",
       "tags": [
         "coworking",
         "bengaluru"
@@ -576,7 +586,7 @@
       "slug": "day-pass-or-dedicated-desk",
       "title": "Day pass or dedicated desk: which suits you?",
       "excerpt": "A simple way to decide based on how often you actually come in.",
-      "cover_url": "/photos/w2g/Branch2-7.jpg",
+      "cover_url": "/photos/space/computers.jpg",
       "tags": [
         "day pass",
         "plans"
@@ -599,7 +609,7 @@
       "headline": "Your office for the day, at ₹99",
       "summary": "Walk in, pick a desk and get a full day of focused work.",
       "body": "## Perfect for\n- Freelancers and remote employees who need a break from home\n- Visitors to Bengaluru with work to finish\n- Anyone who wants to try Work2Gather before choosing a monthly plan\n\n## How it works\n1. Pick a centre and date online.\n2. Share your name and phone number.\n3. Show your booking reference at the centre and pay there.",
-      "image_url": "/photos/w2g/Branch2-7.jpg",
+      "image_url": "/photos/space/desks.jpg",
       "plan_kinds": [
         "day_pass"
       ],
@@ -613,7 +623,7 @@
       "headline": "Desks that grow with you",
       "summary": "Hot desks for flexibility, dedicated desks for routine.",
       "body": "## Hot desk\nSit anywhere that is free. Best when your days vary.\n\n## Dedicated desk\nA desk that is yours alone, with locker facility. Best when you come in most days.\n\n## What comes with both\nHigh-speed internet, power backup, tea and coffee, housekeeping, security and access to meeting rooms by the hour.",
-      "image_url": "/photos/w2g/Branch2-9.jpg",
+      "image_url": "/photos/space/open-floor.jpg",
       "plan_kinds": [
         "hot_desk",
         "dedicated_desk"
@@ -628,7 +638,7 @@
       "headline": "A door that closes, a team that clicks",
       "summary": "Lockable cabins for teams and leaders, without the hassle of a lease.",
       "body": "## For teams\nPrivate cabins are priced per seat, so you pay for the people you have.\n\n## For leaders\nManager cabins give you a desk, visitor seating and quiet for important calls.\n\n## Included\nInternet, power backup, housekeeping, printer access, security and beverages.",
-      "image_url": "/photos/w2g/Branch1-4.jpg",
+      "image_url": "/photos/space/corridor.jpg",
       "plan_kinds": [
         "private_cabin",
         "manager_cabin"
@@ -643,7 +653,7 @@
       "headline": "Meet like you mean it",
       "summary": "Book a meeting or conference room by the hour.",
       "body": "## Good for\n- Client meetings and pitches\n- Interviews and hiring days\n- Team reviews and small trainings\n\n## Book by the hour\nPick a date, a start time and how long you need. Availability is checked as you book.",
-      "image_url": "/photos/w2g/WA0046.jpg",
+      "image_url": "/photos/space/meeting-room.jpg",
       "plan_kinds": [
         "meeting_room"
       ],
@@ -657,7 +667,7 @@
       "headline": "A business address, without the rent",
       "summary": "A professional address, mail handling and rooms when you need them.",
       "body": "## What you get\n- A business address for your cards, website and marketing\n- Mail and courier handling\n- Meeting rooms on a pay-as-you-use basis\n\n## Registrations\nTalk to our team about the documents available for your company or GST registration before you buy.",
-      "image_url": "/photos/w2g/WA0010.jpg",
+      "image_url": "/photos/space/reception-wide.jpg",
       "plan_kinds": [
         "virtual_office"
       ],
@@ -671,7 +681,7 @@
       "headline": "Your office, run for you",
       "summary": "We find, fit out and operate a branded office around your team.",
       "body": "## One bill, one partner\nFurniture, internet, maintenance, housekeeping and security are all included in one rent.\n\n## How we work\n1. Tell us your team size, area and budget.\n2. We propose a space and layout.\n3. We fit it out and manage it day to day.\n\nYou keep your capital and your attention for the business.",
-      "image_url": "/photos/w2g/WA0039.jpg",
+      "image_url": "/photos/space/team-room.jpg",
       "plan_kinds": [
         "managed_office"
       ],

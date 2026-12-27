@@ -141,8 +141,8 @@ export default async function Home() {
       {clients.length > 0 && (
         <section className="pt-24" aria-label="Companies that have worked with us">
           <Head eyebrow="Our members" light="Built for teams that" bold="show up" />
-          <div className="mt-14 overflow-hidden">
-            <div className="marquee items-center gap-24 pr-24">
+          <div className="mt-6 overflow-hidden sm:mt-14">
+            <div className="marquee items-center gap-2 pr-2 sm:gap-10 sm:pr-10">
               {[...clients, ...clients].map((c, i) => (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img key={`${c.id}-${i}`} src={c.logo_url} alt={i < clients.length ? c.name : ''} loading="lazy" className="h-12 w-auto object-contain grayscale" />
